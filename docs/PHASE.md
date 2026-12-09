@@ -30,6 +30,12 @@
 
 独立 Chrome 复核 70/70 项通过，覆盖断网编辑、播放、导出、回读和不同视口。320 像素宽度下顶部演示按钮文字可能折行。手机为浏览器模拟。视频能力因浏览器和设备而异。README 动图和视频由 Chrome 按时间采样，切换了页面自带选项并输入标题，随后压缩编码。网页本身保持交付原件。
 
+## 第二个聊天的复用测试
+
+> 给独立书展「纸上潮汐 / TIDES IN PRINT」做一张可以离线编辑、播放、导出静帧的双语动态海报。用纸张、油墨和翻页的节奏，换成长标题也要看得清。交付单文件 index.html，实际在浏览器验证。仅写当前目录，不访问其他项目或聊天记录，不改已安装技能，不外发、不付费、不启动其他模型。
+
+这是另一次独立请求，不计入第一件作品的生成过程。新聊天在约 15.7 秒时成功读取已安装的 offline-motion-poster 入口。它完成了[《纸上潮汐》](https://yifanchen12.github.io/deepforge-skill/print/)。外层另用离线 Chrome 暂停播放、更换长标题和油墨颜色，导出并解码 1200 × 1600 PNG。技能包中保留创建当时的记录，本次跨聊天验证发生在安装之后。
+
 ## English
 
 The [original prompt](#唯一一条用户输入) asked DeepForge to study both references, create a striking offline motion poster editor, test it and distill a local skill. The successful fresh Codex CLI chat used gpt-6-astra, existing local skills, one user message and multiple autonomous tool and revision cycles. A disconnected attempt was restarted with the same wording. No design assets or follow-up instructions were supplied.
@@ -41,3 +47,5 @@ Real-time capture missed frames. Sequential encoding with explicit timestamps pr
 Independent offline Chrome checks passed 70/70. The preview samples the real editor in Chrome while changing presets and text. The MP4 is a recording of the interface. The downloadable HTML is byte-identical to the final chat output.
 
 **HTML SHA-256** `7e5cbc9aa43cf6c585f09e7e88e868226d62f8ce7373fdb16d852ba8bac7c1b7`
+
+A second, independent chat requested a bilingual animated book fair poster without naming either skill or supplying the earlier design. Its first skill read loaded offline-motion-poster. [Try Tides in Print](https://yifanchen12.github.io/deepforge-skill/print/). We independently paused playback, changed the title and ink offline, and decoded a 1200 × 1600 PNG. This later transfer test postdates the notes inside the skill archive.

@@ -22,6 +22,19 @@ The entire brief, translated from the [original Chinese](docs/PHASE.md), was one
 
 One prompt means one user message in the successful chat. An earlier connection interruption required a fresh start with the same sentence. The published HTML is the unedited final output of that turn. The assistant used tools and iterated internally. This is an independent implementation informed by public materials.
 
+### What happened in the next chat?
+
+[**Try Tides in Print**](https://yifanchen12.github.io/deepforge-skill/print/) · [Reuse test](docs/PHASE.md#english)
+
+A separate chat was asked for a bilingual book fair poster with moving paper, ink and editable titles. The request named neither skill and supplied no previous design. The assistant opened `offline-motion-poster` on its first skill read. The new editor passed an independent offline check with a longer title, an ink change and a 1200 × 1600 PNG export.
+
+<details>
+<summary>See the second design</summary>
+
+[![Tides in Print](docs/print.png)](https://yifanchen12.github.io/deepforge-skill/print/)
+
+</details>
+
 ## What changes compared with a regular AI chat?
 
 Suppose you make one request.

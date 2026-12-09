@@ -24,6 +24,19 @@
 
 这里的“一句话直出”指成功会话只收到这一条需求。首次连接中断后用原句重新开聊，没有追加设计指令。AI 在同一回合内自主调研、多次实测和修改。公开网页保留交付原件，动图通过实际操作页面录制。作品依据公开资料独立实现。
 
+### 自动生成的 Skill，换个聊天真的能用吗？
+
+[**在线试玩第二件作品《纸上潮汐》**](https://yifanchen12.github.io/deepforge-skill/print/) · [查看复用过程](docs/PHASE.md)
+
+我另开一个聊天，只提独立书展的设计需求，没有提 DeepForge 或新技能的名字，也没有提供上一份网页。助手第一次读取技能就找到了刚生成的 `offline-motion-poster`。这次它用纸页起伏、朱红油墨和中英排版做出新的设计。独立断网复验时，换长标题、改墨色、导出 1200 × 1600 的 PNG 均成功。
+
+<details>
+<summary>展开看第二个聊天做出的书展海报</summary>
+
+[![纸上潮汐双语动态海报](docs/print.png)](https://yifanchen12.github.io/deepforge-skill/print/)
+
+</details>
+
 ## 和普通 AI 对话相比，多做了什么？
 
 假设你只说一句话。
