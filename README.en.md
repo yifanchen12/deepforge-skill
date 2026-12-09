@@ -174,7 +174,23 @@ Check whether the assistant opened the new skill and adapted the method to a dif
 
 [![RIFT poster and interactive timetable](docs/rift.jpg)](https://yifanchen12.github.io/deepforge-skill/rift/)
 
-Both fictional brands started with a one-sentence brief. The screenshots show the reviewed and revised websites.
+### Web design · AUREL independent watchmaking
+
+> Build a product site for an independent luxury watchmaker where visitors can explore the movement.
+
+[Explore the movement](https://yifanchen12.github.io/deepforge-skill/atelier/). Select a numbered part, zoom in and see how it fits into the mechanism. The watch is a concept image with a simplified mechanical illustration.
+
+[![AUREL interactive movement viewer](docs/atelier.jpg)](https://yifanchen12.github.io/deepforge-skill/atelier/)
+
+### Same product, different brand
+
+> Build an ice cream lab website where visitors can combine two scoops of their choice.
+
+[Mix a cup at Twirl Lab](https://yifanchen12.github.io/deepforge-skill/twirl/). Wild Scoop invites visitors to browse one flavor at a time. Twirl Lab puts the sundae in the center with a separate selector for each scoop. The animation shows real selections in the browser.
+
+[![Twirl Lab flavor pairing demo](docs/twirl.gif)](https://yifanchen12.github.io/deepforge-skill/twirl/)
+
+All four fictional brands started with one-sentence briefs. The previews show working sites, some revised after review.
 
 ### Research writing · From handwritten digits to wine classification
 

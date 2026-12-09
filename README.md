@@ -172,7 +172,23 @@
 
 [![RIFT 现场海报与演出时间表](docs/rift.jpg)](https://yifanchen12.github.io/deepforge-skill/rift/)
 
-以上两个虚构品牌从一句需求开始，展示经过复核和调整的实际网页。
+### 网页设计 · AUREL 独立制表
+
+> 给一家做高端机械腕表的独立制表工作室做个能探索机芯的产品官网。
+
+[打开机芯观察窗](https://yifanchen12.github.io/deepforge-skill/atelier/)。点选表盘上的编号，放大对应部件，查看它在传动中的作用。腕表是原创概念图，传动为简化示意。
+
+[![AUREL 机芯观察窗与部件索引](docs/atelier.jpg)](https://yifanchen12.github.io/deepforge-skill/atelier/)
+
+### 同样做冰淇淋，换一个品牌会怎样？
+
+> 给一家专做冰淇淋的实验室做个能自己搭配双球口味的官网。
+
+[去 Twirl Lab 配一杯](https://yifanchen12.github.io/deepforge-skill/twirl/)。山间一球让人逐款浏览，旋味实验室把银杯放在中央，两侧分别选择上下球。下面的动图来自网页实际切换口味的画面。
+
+[![旋味实验室双球搭配演示](docs/twirl.gif)](https://yifanchen12.github.io/deepforge-skill/twirl/)
+
+四个虚构品牌都从一句需求开始。展示的是实际运行的网页，部分作品经过复核和修改。
 
 ### 科研写作 · 从手写数字到葡萄酒分类
 
