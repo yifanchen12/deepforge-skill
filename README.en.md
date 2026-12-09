@@ -2,7 +2,7 @@
 
 <h1 align="center">DeepForge</h1>
 <p align="center"><strong>Research in depth. Reproduce the method. Automatically distill what works into a new skill.</strong></p>
-<p align="center"><a href="#installation">Install</a> · <a href="#your-first-task">First task</a> · <a href="#field-examples">Examples</a> · <a href="https://github.com/yifanchen12/deepforge-skill/releases/latest/download/deepforge.zip">Download ZIP</a> · <a href="LICENSE">MIT</a></p>
+<p align="center"><a href="#installation">Install</a> · <a href="#your-first-task">First task</a> · <a href="#four-websites-from-one-sentence-each">Website gallery</a> · <a href="#field-examples">Examples</a> · <a href="https://github.com/yifanchen12/deepforge-skill/releases/latest/download/deepforge.zip">Download ZIP</a> · <a href="LICENSE">MIT</a></p>
 
 **DeepForge is a skill that helps your AI build more skills.** Tell it what you want to learn, whose work to study or what you want to reproduce. It guides the assistant through primary sources, breaks down how a method works, tries it on your project and checks the result against the original. It then **automatically distills what holds up into a specialist skill** and, with permission, installs it for future chats.
 
@@ -157,6 +157,46 @@ Find out what information you still need, rank the tasks and explain what would 
 Check whether the assistant opened the new skill and adapted the method to a different setting and number of tasks. Installation, discovery and useful results are separate checks.
 
 ## Field examples
+
+### Four websites from one sentence each
+
+Each prototype started with a single sentence in a fresh Codex chat. All four chats picked up DeepForge on their own, with no follow-up instructions or manual edits. The prompts below are translated from Chinese. The recording shows the sites running in a browser.
+
+![Board selection, architectural layers, planetary orbits and character transitions](docs/web/four-sites.gif)
+
+#### OFFPISTE · Snowboarding
+
+> Build a bold, motion-rich website for a snowboard brand that helps me choose the right board.
+
+Choose a board by terrain, experience, weight and boot size, then separate its layers to see the wood core.
+
+![A rider on a steep slope beside lime lettering and the board finder](docs/web/offpiste.jpg)
+
+#### INTERVAL · Architecture
+
+> Create an animated portfolio for a contemporary architecture practice that lets visitors immerse themselves in different spaces.
+
+Explore four projects through a photographic index. Drag a slider to separate the roof, walls and floor of a shared schematic model.
+
+![A courtyard reflected in water above an architectural project index](docs/web/interval.jpg)
+
+#### ORBIT · Astronomy
+
+> Build a beautiful interactive science website where I can explore the solar system and see the planets move.
+
+Select a planet, zoom in and change the simulation speed to compare orbits. Sizes and distances are simplified for visibility.
+
+![Interactive planetary orbits with Earth selected and time controls below](docs/web/orbit.jpg)
+
+#### Shanhai Weiyang · Fantasy game
+
+> Build a motion-rich promotional site for an East Asian fantasy adventure game where players can explore its characters and world.
+
+Explore locations by moving across a panoramic landscape, then switch between three illustrated characters.
+
+![A fantasy landscape of floating peaks, pavilions and waterfalls](docs/web/shanhai.jpg)
+
+These are desktop previews of prototypes. On some narrow mobile screens, the last planet card is partly clipped and the game’s location button can be blocked.
 
 ### Web design · Wild Scoop
 
