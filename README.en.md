@@ -60,7 +60,7 @@ A regular chat can do these steps too. The table compares workflows. Judge depth
 
 **The second is a specialist skill learned from doing the work.** Our screening project produced `evidence-workbench-ui`. One lesson came from a real failure. The page looked fine in a screenshot, yet a decision button was unreachable on a shorter screen. After the fix, the skill gained a concrete check. Click the buttons, scroll to the end and confirm the final item is usable.
 
-That is **automatic skill distillation**. As the assistant works, it tracks what succeeded, what failed and why. It removes project-specific details, writes `SKILL.md` and adds references, test cases or scripts where useful. You do not have to turn a chat transcript into instructions yourself. A fresh chat later used that review method to build a bug triage tool. [See both results](#field-examples).
+That is **automatic skill distillation**. As the assistant works, it tracks what succeeded, what failed and why. It removes project-specific details, writes `SKILL.md` and adds references, test cases or scripts where useful. You do not have to turn a chat transcript into instructions yourself. A fresh chat later used that review method to build a bug triage tool. [See the field examples](#field-examples).
 
 DeepForge checks for existing skills before creating another one. When evidence is thin, it keeps testing or leaves a draft. Installing or updating personal skills requires permission. Testing across chats requires access to a fresh chat. Learning persists in files. No model training runs in the background.
 
@@ -171,19 +171,6 @@ Each row comes from two separate local Codex chats during development. The reque
 The initial tasks authorized installation. Follow-ups asked to reuse local methods. Independent review corrected a figure caption, an interval interpretation and narrow-screen layouts. The final description passed one fixed set of 15 routing checks. Earlier versions missed cases. Selection varies. Mobile checks used simulated viewports and the papers have not been peer reviewed.
 
 The default installation contains the core skill. The generated specialist skills, research data and personal chat logs are excluded. See the [routing examples](deepforge/evals/activation%20cases.md) and [quality checklist](deepforge/evals/quality%20cases.md) to design your own tests.
-
-**The paper screening tool from the first project**
-
-![Paper list and review decisions](docs/screening.png)
-
-<details>
-<summary>See the bug triage tool built in a new chat using the same method</summary>
-
-![Priority indicators, filters and ticket details](docs/triage.png)
-
-</details>
-
-These screenshots show project outputs. Names, papers and tickets are fictional. Do not cite the sample papers.
 
 ## Common questions
 
