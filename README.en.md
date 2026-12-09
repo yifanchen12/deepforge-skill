@@ -1,24 +1,45 @@
 <p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
 
 <h1 align="center">DeepForge</h1>
-<p align="center"><strong>Teach your AI a method by doing real work. Keep what holds up.</strong></p>
+<p align="center"><strong>Research in depth. Reproduce the method. Automatically distill what works into a new skill.</strong></p>
 <p align="center"><a href="#installation">Install</a> · <a href="#your-first-task">First task</a> · <a href="#field-examples">Examples</a> · <a href="https://github.com/yifanchen12/deepforge-skill/releases/latest/download/deepforge.zip">Download ZIP</a> · <a href="LICENSE">MIT</a></p>
 
-You spend an afternoon with an AI assistant researching a problem, building something and fixing the parts that fail. A week later, you open a new chat for a similar project. How much of that work can you reuse?
+**DeepForge is a skill that helps your AI build more skills.** Tell it what you want to learn, whose work to study or what you want to reproduce. It guides the assistant through primary sources, breaks down how a method works, tries it on your project and checks the result against the original. It then **automatically distills what holds up into a specialist skill** and, with permission, installs it for future chats.
 
-**DeepForge helps your assistant turn a successful approach into a skill.** It guides the assistant through finding sources, applying ideas to your task, checking the result and revising it. With your permission, the assistant can package the useful steps, failure cases and checks for another project.
+New to skills? Think of a skill as a handbook your assistant can find and follow. It can include examples, checks and small programs the assistant can run.
 
-If this saves you a second afternoon, consider [starring the project](https://github.com/yifanchen12/deepforge-skill) or [sharing a problem you ran into](https://github.com/yifanchen12/deepforge-skill/issues).
+## What changes compared with a regular AI chat?
 
-## New to skills?
+Suppose you make one request.
 
-A **skill** is a small handbook for an AI assistant. It can include scripts for repeatable tasks. Assistants that support skills can look up the right handbook when you describe a problem in ordinary language.
+> Study some good paper screening tools and build a Chinese-language review desk that fits my workflow.
 
-Suppose your assistant builds a paper screening tool. The buttons look fine in a screenshot, but one is unreachable on a short laptop screen. The assistant fixes the layout and saves a useful check. Try clicking each button and scrolling to the last item. Next time you ask for a bug triage tool, the assistant can apply the same check.
+In a regular chat, you might get sensible advice and a working first version. You can then ask which products informed the design, why particular choices work and whether anyone tested the page. **DeepForge makes those follow-up questions part of the work the assistant takes on from the start.**
 
-Start with just **DeepForge**. What you save later depends on your projects and what actually works. It runs when you ask your assistant to work. It does not run continuously or retrain the model.
+| Stage | Where a regular chat might stop | What DeepForge asks the assistant to do next |
+| --- | --- | --- |
+| Research in depth | List products and common features | Trace claims to official documentation and real workflows. Compare sources and record disagreements and gaps. |
+| Learn the method | Notice lists, detail panes and shortcuts | Investigate how reviewers move between items, undo mistakes and retain keyboard focus. Explain when each choice helps. |
+| Reproduce it | Suggest a layout or build a first version | Recreate the key interactions in your project. Walk through the same task, compare behavior and adapt the design. |
+| Find and fix failures | Show a working screen | Click the decision buttons on a short laptop screen, scroll to the last item and simulate a failed save. Fix problems and repeat the checks. |
+| Distill a skill automatically | Leave the result and discussion in the project | Extract transferable decisions, limits, failure cases and checks. Write or improve a specialist skill. |
+| Try it elsewhere | Explain the method again next time | With permission, install and register the skill. Use a fresh task to check discovery, application and results. |
 
-The bundled instructions and templates are primarily in Chinese. Use a multilingual assistant and ask it to work and deliver results in English. Automatic selection was tested mainly with Chinese requests in Codex.
+A regular chat can do these steps too. The table compares workflows. Judge depth by the sources examined, the behavior reproduced and the tests the result survives. Respect permissions and licenses when studying other people's work.
+
+## One project can produce two deliverables
+
+**The first is the work you asked for.** In this example, you get a usable screening page with sources, test results and known limitations.
+
+**The second is a specialist skill learned from doing the work.** Our screening project produced `evidence-workbench-ui`. One lesson came from a real failure. The page looked fine in a screenshot, yet a decision button was unreachable on a shorter screen. After the fix, the skill gained a concrete check. Click the buttons, scroll to the end and confirm the final item is usable.
+
+That is **automatic skill distillation**. As the assistant works, it tracks what succeeded, what failed and why. It removes project-specific details, writes `SKILL.md` and adds references, test cases or scripts where useful. You do not have to turn a chat transcript into instructions yourself. A fresh chat later used that review method to build a bug triage tool. [See both results](#field-examples).
+
+DeepForge checks for existing skills before creating another one. When evidence is thin, it keeps testing or leaves a draft. Installing or updating personal skills requires permission. Testing across chats requires access to a fresh chat. Learning persists in files. No model training runs in the background.
+
+The bundled guides and templates are primarily in Chinese. Ask a multilingual assistant to work in English. Automatic selection was tested mainly with Chinese requests in Codex.
+
+If you want each substantial project to leave you with a tested method, consider [starring DeepForge](https://github.com/yifanchen12/deepforge-skill) or [sharing what happened on your project](https://github.com/yifanchen12/deepforge-skill/issues).
 
 ## What can it help with?
 
@@ -84,30 +105,31 @@ you would open for interface design. Do not change any files.
 
 Look for `deepforge/SKILL.md` and `references/product and ui audit.md`. Check the file reads in the activity log if available. Recognizing a name alone is weak evidence.
 
-**Try a small project** with no materials to prepare.
+**Try the full process in one message.** You need no materials. This example authorizes a new personal skill. For a trial without installation, replace the last line with “Leave a skill draft only.”
 
 ```text
 I need to pick the three most important tasks each morning.
-Research a few established approaches. Build a web page I can open locally with eight fictional tasks.
-Test the three-item limit, undo, refresh and a narrow phone screen. Fix problems you find.
-Give me the page and explain what you borrowed, changed and could not test.
-Work in English. Do not install another skill yet.
+Study several established prioritization methods in depth. Choose one that fits,
+then reproduce it in a local web page with eight fictional tasks.
+Explain what you learned, why you chose it and when it makes poor choices. Work in English.
+You may save and install a new personal skill from the tested method. Do not overwrite existing work.
 ```
 
-For your own project, describe the goal, available material and desired output. Leave unknowns open. If automatic selection misses, say “Use DeepForge to help me…” or enter `$deepforge` in Codex where supported.
+Look for a working page, a record of the choices and tests, and an automatically generated skill if the evidence is strong enough. Check whether the assistant tried cases where urgency and importance pull in opposite directions. Ask for the skill name, scope, installation path and outstanding checks.
 
-### Keep the method for next time
+For your own project, describe what to study, what to build and what material is available. If automatic selection misses, say “Use DeepForge to help me…” or enter `$deepforge` in Codex where supported.
 
-Once you are happy with the result, try this follow-up.
+### How do I know the method transferred?
+
+Open a fresh chat. Leave out the previous answer and the skill name. Try a different set of tasks.
 
 ```text
-Turn the methods that worked into a reusable specialist skill.
-Check for similar skills first. You may install a new personal skill. Do not overwrite existing ones.
-Include the conditions, a failure case and checks. Remove private material.
-Tell me its name and location, and suggest a different task to test it.
+I am organizing a club event. I need to confirm the venue, design a poster,
+reply to a sponsor, sort photos and check the budget. I can work on only two today.
+Find out what information you still need, rank the tasks and explain what would change the ranking.
 ```
 
-Open another chat. Leave out the previous answer and the skill name. For example, ask for a club application review page with bulk approval, undo and phone support. Check whether the assistant actually opened the new skill and completed the task. Installation, discovery and useful results are three separate checks.
+Check whether the assistant opened the new skill and adapted the method to a different setting and number of tasks. Installation, discovery and useful results are separate checks.
 
 ## Field examples
 
