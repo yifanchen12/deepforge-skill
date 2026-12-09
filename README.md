@@ -8,9 +8,11 @@
 
 第一次接触 Skill？可以把它理解成一份 AI 能自己找到并照着执行的工作手册，里面可以附带例子、检查清单和能运行的小工具。
 
+**1.1 新增 [100 套大厂网页研究](deepforge/references/visual-direction.md)**，覆盖[米哈游](deepforge/references/visual-hoyo.md)、[腾讯](deepforge/references/visual-tencent.md)、[苹果](deepforge/references/visual-apple.md)、[微软](deepforge/references/visual-ms.md)及旗下产品，每组 25 套。每套含原作链接、画面观察、迁移方法与限制。重做视觉时先比较不同主体、媒介、构图和动作，再选择实现方式。公开包不含第三方截图和素材。
+
 ## DeepForge 一句话直出 · PHASE 相位工作室
 
-[**在线试玩**](https://yifanchen12.github.io/deepforge-skill/) · [下载离线网页版](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/PHASE.html) · [高清演示视频](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/PHASE.mp4) · [下载自动生成的 Skill](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/offline-motion-poster.zip) · [调研、复刻与验收记录](docs/PHASE.md)
+[**在线试玩**](https://yifanchen12.github.io/deepforge-skill/) · [下载离线网页版](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/PHASE.html) · [高清演示视频](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/PHASE.mp4) · [下载蒸馏技能的更新版](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.1.0/offline-motion-poster.zip) · [调研、复刻与验收记录](docs/PHASE.md)
 
 [![PHASE 实机演示，播放中修改海报文字、构图和配色](docs/phase.gif)](https://yifanchen12.github.io/deepforge-skill/)
 

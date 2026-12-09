@@ -8,9 +8,11 @@
 
 New to skills? Think of a skill as a handbook your assistant can find and follow. It can include examples, checks and small programs the assistant can run.
 
+**New in 1.1 · [100 website studies](deepforge/references/visual-direction.md)** across HoYoverse, Tencent, Apple and Microsoft product families. Each study links the original and separates observations from adaptation ideas and limitations. For a redesign, compare different subjects, media, layouts and motion before choosing a starting point. The notes are in Chinese. Third-party screenshots and assets are excluded.
+
 ## One prompt with DeepForge → PHASE, an interactive motion poster studio
 
-[**Try it live**](https://yifanchen12.github.io/deepforge-skill/) · [Download the offline HTML](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/PHASE.html) · [Watch in HD](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/PHASE.mp4) · [Get the generated skill](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/offline-motion-poster.zip) · [How it was made](docs/PHASE.md#english)
+[**Try it live**](https://yifanchen12.github.io/deepforge-skill/) · [Download the offline HTML](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/PHASE.html) · [Watch in HD](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/PHASE.mp4) · [Get the updated poster skill](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.1.0/offline-motion-poster.zip) · [How it was made](docs/PHASE.md#english)
 
 [![PHASE in Chrome. Changing the title, composition and palette during playback.](docs/phase.gif)](https://yifanchen12.github.io/deepforge-skill/)
 
