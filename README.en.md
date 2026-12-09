@@ -8,8 +8,6 @@
 
 New to skills? Think of a skill as a handbook your assistant can find and follow. It can include examples, checks and small programs the assistant can run.
 
-**New in 1.1 · [100 website studies](deepforge/references/visual-direction.md)** across HoYoverse, Tencent, Apple and Microsoft product families. Each study links the original and separates observations from adaptation ideas and limitations. For a redesign, compare different subjects, media, layouts and motion before choosing a starting point. The notes are in Chinese. Third-party screenshots and assets are excluded.
-
 ## One prompt with DeepForge → PHASE, an interactive motion poster studio
 
 [**Try it live**](https://yifanchen12.github.io/deepforge-skill/) · [Download the offline HTML](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/PHASE.html) · [Watch in HD](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/PHASE.mp4) · [Get the updated poster skill](https://github.com/yifanchen12/deepforge-skill/releases/latest/download/offline-motion-poster.zip) · [How it was made](docs/PHASE.md#english)
@@ -20,15 +18,13 @@ The entire brief, translated from the [original Chinese](docs/PHASE.md), was one
 
 > Use DeepForge to study GitHub’s vibe-motion/skills and Higgsfield Vibe Motion in depth, build a striking offline single-file interactive motion poster website with original rhythmic visuals, editable text, styling, playback and export, test and refine it, then distill the method into a reusable local skill.
 
-**One prompt, two outputs.** Codex built the editor and distilled an `offline-motion-poster` skill. It spotted text interference and dropped video frames, revised the design and checked the exports in the same turn. The preview shows the site's own controls in use.
-
-One prompt means one user message in the successful chat. An earlier connection interruption required a fresh start with the same sentence. The published HTML is the unedited final output of that turn. The assistant used tools and iterated internally. This is an independent implementation informed by public materials.
+**One prompt, two outputs.** Try changing the title, dragging the composition and exporting a frame. Codex delivered the editor and a reusable `offline-motion-poster` skill. The published HTML is the original output from a chat with that single request. See the linked notes for details.
 
 ### What happened in the next chat?
 
 [**Try Tides in Print**](https://yifanchen12.github.io/deepforge-skill/print/) · [Reuse test](docs/PHASE.md#english)
 
-A separate chat was asked for a bilingual book fair poster with moving paper, ink and editable titles. The request named neither skill and supplied no previous design. The assistant opened `offline-motion-poster` on its first skill read. The new editor passed an independent offline check with a longer title, an ink change and a 1200 × 1600 PNG export.
+A fresh chat reused the new skill to make a bilingual book fair poster. The request supplied neither the skill name nor the previous design. You can change the title and ink color, then export a 1200 × 1600 PNG offline.
 
 <details>
 <summary>See the second design</summary>
@@ -162,17 +158,19 @@ Check whether the assistant opened the new skill and adapted the method to a dif
 
 ## Field examples
 
-Each row comes from two separate local Codex chats during development. The requests did not name the target skills.
+### Research writing · From handwritten digits to wine classification
 
-| Initial project | Method saved | Fresh project |
-| --- | --- | --- |
-| Calibrate a handwritten digit classifier and write a paper | Empirical research audit | Study missing features on Wine data and independently check 259,200 prediction rows |
-| Compare data splits for repeated observations | Grouped evaluation | Simulate classification on unseen devices, verify 288,000 predictions and construct a counterexample |
-| Research screening products and build an offline paper review tool | Review workbench design | Build a bug triage tool. The two pages passed 68 independent browser checks in total |
+The first project studied how reliable a classifier’s confidence scores were. The assistant wrote up the experiment and saved its audit method as a skill. In a fresh chat it applied that method to missing features and independently recomputed 259,200 prediction rows.
 
-The initial tasks authorized installation. Follow-ups asked to reuse local methods. Independent review corrected a figure caption, an interval interpretation and narrow-screen layouts. The final description passed one fixed set of 15 routing checks. Earlier versions missed cases. Selection varies. Mobile checks used simulated viewports and the papers have not been peer reviewed.
+![Digits draft, page 6, alongside the Wine draft, page 3](docs/calibration.png)
 
-The default installation contains the core skill. The generated specialist skills, research data and personal chat logs are excluded. See the [routing examples](deepforge/evals/activation%20cases.md) and [quality checklist](deepforge/evals/quality%20cases.md) to design your own tests.
+### Experiment design · Will the model work on a new device?
+
+Random row splits can overstate performance when the same subject appears repeatedly. The study on the left developed a grouped evaluation method. The simulated device audit on the right reused it, checked 288,000 predictions and constructed a counterexample.
+
+![Repeated observations study, page 3, and simulated device audit, page 1](docs/groups.png)
+
+Click to enlarge these excerpts from Chinese research drafts. They have not been peer reviewed. The specialist skills were installed with permission. The default package contains DeepForge alone.
 
 ## Common questions
 
