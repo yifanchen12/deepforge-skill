@@ -1,0 +1,6 @@
+interface:
+  display_name: "DeepForge"
+  short_description: "深度研究源码、产品与专业方法，在实践中验证并蒸馏可复用技能"
+  default_prompt: "用 $deepforge 研究目标方法，在我的任务中验证，并把可复用的决策规则沉淀为本地技能。"
+policy:
+  allow_implicit_invocation: true
