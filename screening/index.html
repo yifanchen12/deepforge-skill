@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Folio · 知序文献初筛</title><style>:root{--paper:#f7f5ef;--ink:#191a19;--blue:#193cc7;--rule:#d6d5cd;--pad:clamp(20px,4vw,84px);--cover:clamp(196px,30vh,356px);color:var(--ink);background:var(--paper);font:14px/1.6 Arial,"Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button,summary,input[type=checkbox]{cursor:pointer}
+button{background:transparent;border:1px solid #bbbcb6;border-radius:5px;padding:7px 16px;transition:background .18s,color .18s,transform .18s}
+button:hover:not(:disabled){background:#e5e6ef;color:#182caf;border-color:currentColor}
+button:active:not(:disabled){transform:scale(.965)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #2b58de;outline-offset:2px}
+.skip{position:fixed;top:-100px;z-index:8;background:white;padding:10px}
+.skip:focus{top:0}
+.top,.brand,.topRight,.tools,.filters,.batch,.listhead,.rowtop,.detailtop,.actions,.foot,.stats,.stat{display:flex;align-items:center}
+.top,.tools,.listhead,.detailtop,.foot{justify-content:space-between}
+.top{height:60px;padding:0 var(--pad);border-bottom:1px solid var(--ink)}
+.brand{font-size:20px;letter-spacing:.1em;font-weight:700;gap:10px}
+.brand span{font-size:13px;font-weight:400;border-left:1px solid #999;padding-left:16px;margin-left:5px}
+.topRight{gap:12px}
+#saveState{font-size:12px;margin-right:8px}
+#motion{width:38px;height:38px;border-radius:50%;padding:0;line-height:1;font-weight:bold}
+.intro{position:relative;isolation:isolate;overflow:hidden;background:#efeddf;height:var(--cover);border-bottom:1px solid var(--ink)}
+#art{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-left:var(--pad);pointer-events:none}
+.micro,.eyebrow,aside,.num,.key{font:11px/1.3 Consolas,monospace;letter-spacing:.09em}
+.micro{font-weight:bold}
+.micro b{display:inline-block;width:9px;height:9px;background:#ef4a1a;margin-right:7px}
+h1{font:italic 500 min(calc(var(--cover)*.71),16vw)/.89 'Times New Roman',serif;letter-spacing:-.085em;margin:0 0 .11em -.025em}
+h1 span{color:#f54b18}
+.hero p{font-size:clamp(15px,1.3vw,21px);font-weight:600;letter-spacing:.04em}
+small{font-size:11px;color:#565451;font-weight:400;letter-spacing:0}
+aside{position:absolute;right:1.35vw;bottom:15px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px}
+.stats{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.progress{height:3px}
+#progressbar{background:#2241ee;height:100%;transition:width .45s ease-out}
+.tools,.batch,.workspace,.foot,.help,.notice{margin-inline:var(--pad)}
+.tools{height:76px;gap:18px}
+.search{width:min(36%,430px);position:relative}
+.search svg{position:absolute;left:12px;top:11px}
+input[type=search]{width:100%;height:42px;background:transparent;border:1px solid #aaa99f;border-radius:5px;padding:0 10px 0 42px}
+.filters{gap:5px}
+.filters button{border-color:transparent;padding:8px 15px;border-radius:60px;white-space:nowrap}
+.filters button[aria-pressed=true]{background:var(--ink);color:white}
+.filters small{color:inherit;margin-left:8px;font:12px Consolas,monospace}
+.workspace{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);border-block:1px solid var(--ink);height:max(364px,calc(100dvh - var(--cover) - 200px));grid-template-rows:minmax(0,1fr)}
+.listpane,.detail{display:flex;flex-direction:column;min-height:0}
+.listpane{border-right:1px solid #a8a8a0}
+.listhead{height:46px;padding:0 18px 0 14px;border-bottom:1px solid var(--rule);font-size:12px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue);margin:0 13px 0 0;vertical-align:middle}
+.list,.readingContent{overflow:auto;min-height:0;flex:1;scrollbar-width:thin;scrollbar-color:#aaa9a3 transparent}
+.row{display:flex;align-items:flex-start;position:relative;padding:17px 21px 15px 14px;border-bottom:1px solid var(--rule);transition:background .22s}
+.row:hover{background:#eeece3}
+.row.active{background:#e4e8ff;box-shadow:inset 4px 0 var(--blue)}
+.row input{margin-top:1px}
+.rowbody{flex:1;min-width:0}
+.rowtop{gap:12px}
+.status{font-size:11px;color:#585858}
+.status:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:#969695}
+.included{color:#006652}.included:before{background:#008265}
+.excluded{color:#b0300d}.excluded:before{background:#ed521a}
+.titleBtn{font-size:16px;font-weight:600;line-height:1.55;text-align:left;padding:0;border:0;margin:6px 0 5px;display:block;width:100%}
+.titleBtn:hover:not(:disabled){background:transparent;text-decoration:underline}
+.active .titleBtn,.active .num{color:var(--blue)}
+.metadata,.authors,.muted,.foot{font-size:12px;color:#595b5a}
+.row .tag{display:none}
+.detail{padding:0 clamp(22px,3vw,56px);background:#fffefa}
+.detailtop{padding:21px 0 15px;color:var(--blue)}
+.demo{font-size:11px;color:#67645f}
+.eyebrow{font-weight:bold}
+.eyebrow:before{content:'✳';font:19px Arial;margin-right:10px;vertical-align:middle}
+.readingContent{padding:2px 10px 10px 0}
+h2{font:600 clamp(24px,2.05vw,36px)/1.4 'Songti SC',SimSun,serif;letter-spacing:-.02em;text-wrap:pretty}
+.authors{margin:12px 0;line-height:1.7}
+.authors br{display:none}
+.tag{display:inline-block;padding:2px 9px;background:#f1efe6;margin-right:7px;font-size:12px}
+hr{border:0;border-top:1px solid var(--rule);margin:17px 0}
+.sectionTitle{font-size:13px;letter-spacing:.09em}
+.abstract{margin:8px 0 16px;line-height:1.95}
+.criteria{border-left:3px solid #ed591f;padding-left:13px;font-size:13px;margin:16px 0}
+.criteria strong{display:block}
+.actions{padding:14px 0;gap:10px;border-top:1px solid var(--rule)}
+.actions button{flex:1;min-height:43px}
+.primary,#batchIn{background:#193cc7;color:white;border-color:#193cc7}
+.key{margin-left:8px;font-size:10px;opacity:.8}
+.mobileBack{display:none}
+.foot{padding:11px 0;gap:12px;flex-wrap:wrap}
+.help{margin-bottom:24px;font-size:13px}
+.helpContent{max-width:880px;padding:18px 0}
+.helpContent p{margin-bottom:12px}
+.helpContent button,.notice button{margin:6px 6px 6px 0}
+.batch,.notice{padding:12px 18px;gap:10px;flex-wrap:wrap;background:#e4e8ff;margin-bottom:12px}
+.notice{background:#fff1d1}
+.empty{padding:40px 16px;text-align:center}
+.empty p{margin:14px 0}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#161710;color:white;padding:11px 20px;pointer-events:none;z-index:4;border-radius:5px}
+@media(max-width:970px){.filters button{padding:8px 9px}.detail{padding:0 19px}.hero small{display:block}.workspace{grid-template-columns:minmax(0,42fr) minmax(0,58fr)}.key{display:none}.actions button{padding:5px}.row{padding-right:13px}}
+@media(max-width:700px){
+:root{--pad:15px;--cover:clamp(170px,41vw,230px)}
+.top{height:53px}.brand{font-size:17px;gap:4px}.brand svg{width:24px}.brand span{font-size:11px;padding-left:7px}.topRight{gap:5px}.topRight button{padding:6px 10px}#saveState,aside{display:none}
+.micro{font-size:8px;letter-spacing:0}.micro b{width:6px;height:6px;margin-right:2px}h1{font-size:20vw;margin:.08em 0 .2em}.hero p{font-size:12px;letter-spacing:0}.hero small{font-size:10px}
+.tools{height:auto;padding:14px 0;display:block}.search{width:100%}.filters{justify-content:space-between;gap:0;margin-top:12px}.filters button{font-size:12px;padding:8px 6px}.filters small{margin-left:3px;font-size:10px}
+.workspace{display:block;height:auto;border-bottom:0}.listpane{border-right:0}.detail,.reading .listpane{display:none}.reading .detail{display:flex;padding:16px;min-height:65vh}.mobileBack{display:block;align-self:flex-start}.actions{position:sticky;bottom:0;background:#fffefa}.actions button{font-size:14px}.list{overflow:visible}.row{padding:17px 10px}.row input{width:21px;height:21px}.listhead{padding:0 9px}.toast{bottom:78px;width:max-content;max-width:90vw}.readingContent{overflow:visible}.foot{font-size:11px}.batch{padding:8px}.batch button{font-size:12px;padding:6px}.batch span{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.authors br{display:block}.authors{margin:9px 0 10px}
+@media(min-width:701px) and (max-width:970px){.key{display:inline;margin-left:4px}.hero p{font-size:14px}}
+@media(min-width:701px) and (max-width:1080px){aside{right:6px;font-size:9px}}
+@media(max-width:370px){.micro{letter-spacing:-.03em}.hero p{font-size:11px}}
+@media(min-width:701px){.intro{background:#f1efe2}.rowbody .metadata{line-height:1.4}.actions button{font-weight:600}.key{font-weight:400}}
+</style></head><body><a class="skip" href="#search">跳到文献搜索</a><div class="shell">
+
+<header class="top"><div class="brand"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path d="M2 26L13 3h6L8 26Zm9 0L22 3h6L17 26Zm9 0L31 3h4L24 26Z"/></svg>知序<span>文献初筛</span></div><div class="topRight"><span id="saveState" role="status"></span><button id="undo" disabled>↶ 撤销</button><button id="motion" aria-label="暂停封面动画">Ⅱ</button></div></header>
+<main><section class="intro"><canvas id="art" aria-hidden="true"></canvas><div class="hero"><div class="micro"><b></b> RESEARCH INDEX　 /　 VOL. 01</div><h1>Folio<span>.</span></h1><p>生成式 AI 与高校学习　 <small>虚构演示 · 不可引用</small></p></div><aside><span id="fig">FIG. 01</span>　/　PAPER SCULPTURES</aside></section>
+<div class="stats"><span>文献库 <strong id="total">24</strong></span><span>待筛选 <strong id="pending">24</strong></span><span>已纳入 <strong id="included">0</strong></span><span>已排除 <strong id="excluded">0</strong></span></div>
+<div class="progress" aria-hidden="true"><div id="progressbar" style="width:0"></div></div><div id="notice" class="notice" role="alert" hidden></div>
+<section class="tools" aria-label="搜索与筛选"><div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" aria-label="搜索文献" placeholder="搜索标题、作者或关键词"></div><div id="filters" class="filters" aria-label="筛选状态"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="pending" aria-pressed="false">待筛选</button><button data-filter="included" aria-pressed="false">已纳入</button><button data-filter="excluded" aria-pressed="false">已排除</button></div></section>
+<div id="batch" class="batch" hidden><span id="selectedCount"></span><button id="batchIn">✓ 批量纳入</button><button id="batchOut">− 批量排除</button><button id="clearSelection">取消选择</button></div>
+<div id="loading" class="empty" role="status">正在整理演示文献与本地决定…</div>
+<section id="workspace" class="workspace" aria-label="文献工作区" hidden><div class="listpane"><div class="listhead"><label><input id="selectAll" type="checkbox" aria-label="全选当前结果">全选当前结果</label><span id="resultCount" aria-live="polite"></span></div><div id="list" class="list"></div></div><article id="detail" class="detail" aria-label="文献详情"></article></section>
+<div class="foot"><span id="progressText">每一个决定，都是阅读的开始。</span><span>决定仅存于此浏览器 · 同路径刷新可续筛</span></div>
+<details class="help"><summary>使用说明、快捷键与故障演练</summary><div class="helpContent"><p>全部 24 条文献、作者、来源和摘要均为虚构演示。初筛只决定是否进入后续阅读，不代表研究质量结论。筛选参考：高校学生、生成式 AI 学习应用、有学习过程或效果证据。</p><p>勾选框用于多选，点击标题阅读详情。全选仅选择当前搜索和状态交集；更改条件会取消选择。Tab 移动，Enter 激活，Space 勾选；Alt+I 纳入当前文献，Alt+E 排除，Ctrl/Cmd+Z 撤销（输入框除外）。撤销保留最近 30 步。</p><p>同一文件、同一浏览器通常能保持决定；移动文件、使用隐私模式或清理浏览器数据可能丢失。存储不可用时操作会失败并保留原决定，不冒充保存成功。可下载决定备份留存。</p><button id="export">下载决定备份</button><button id="testLoad">演练加载（1.5 秒）</button><button id="testFail">演练下次保存失败</button><button id="testRead">演练读取失败</button><p id="testStatus" role="status"></p></div></details>
+</main></div><div id="toast" class="toast" role="status" hidden></div>
+<script>
+'use strict';
+const seeds=[
+['生成式 AI 反馈如何影响大学生的写作修订？','林知远、陈予安','2025','混合方法','写作反馈','围绕大学生学术写作中的反馈使用，比较自动反馈与同伴反馈下的修订路径。','通过课堂任务、修订文本与访谈构建分析框架，重点观察学生是否理解反馈而非仅接受建议。'],
+['从答案获取到深度理解：对话式学习助手的课堂实践','周一宁、许书言','2024','课堂实验','对话学习','探索对话式助手在本科概念学习中的支持方式及使用边界。','设置追问提示与直接答案两种交互条件，结合概念解释任务和延迟测验观察学习过程。'],
+['检索增强生成（RAG）在课程知识问答中的可追溯性','陈予安、李明川','2025','系统评估','RAG','分析课程问答系统中引用材料是否能帮助学生核查答案。','基于虚构课程资料比较引用片段展示与纯文本回答，记录核查行为、理解偏差与使用体验。'],
+['大学生使用大语言模型的自我调节学习策略','沈若溪、林知远','2024','访谈研究','自我调节','关注学生如何规划、监控和评价与大语言模型协作的学习活动。','通过学习日记与半结构访谈，考察提示语迭代、答案核查和自主反思之间的关系。'],
+['面向编程入门的 AI 提示支架：一项课堂对照研究','许书言、赵清和','2025','对照研究','编程教育','研究分层提示是否帮助初学者独立定位编程错误。','在本科编程任务中对比直接代码输出与渐进提示，考察调试路径和迁移任务表现。'],
+['生成式人工智能辅助医学影像分类的模型设计','李明川、段亦舟','2023','算法研究','医学影像','提出用于影像分类的模型结构和训练思路。','评价关注模型识别能力，没有高校学习过程或学生参与。'],
+['大学课堂中 AI 生成内容的信任校准与事实核查','赵清和、沈若溪','2025','行为实验','信任校准','考察解释与不确定性提示对学生核查行为的影响。','通过带有不同可信度信息的材料，观察参与者选择来源、纠正错误和调整信任的过程。'],
+['教师视角下的大模型课堂应用：机会与顾虑','段亦舟、周一宁','2024','问卷研究','教师态度','整理高校教师对生成式人工智能进入教学的态度。','调查聚焦教师感知与实施意愿，未直接测量学生学习表现。'],
+['中学生数学学习中的智能对话练习','梁书禾、陆景行','2024','课堂实验','基础教育','探索中学数学练习的即时提示机制。','参与者为中学生，研究对象与本工作台示例筛选范围不同。'],
+['AI 支持的同伴互评与大学生批判性思维','陆景行、林知远','2025','混合方法','批判思维','探讨学生比较同伴意见和模型建议时的论证过程。','结合互评记录、论证文本与访谈，检查证据使用与反驳的变化。'],
+['从复制到重构：生成式 AI 使用中的认知投入','何念、沈若溪','2024','过程分析','认知投入','区分学生接受答案、解释答案和重构答案的活动。','对学习日志进行过程编码，讨论任务难度和先验知识对使用方式的影响。'],
+['大语言模型辅助外语口语练习的学习体验','梁书禾、何念','2023','混合方法','语言学习','观察大学生在低压力对话环境中的练习体验。','将练习记录、口语任务和访谈相结合，关注反馈使用、参与意愿与迁移限制。'],
+['提示词素养训练对本科生资料核查的影响','周一宁、陆景行','2025','对照研究','信息素养','研究提示词训练能否促进来源核查而非仅提升文本生成效率。','对比接受核查训练与常规工具介绍的学生，评价资料选择过程。'],
+['企业知识库智能客服的部署实践','李明川、何念','2024','系统设计','企业应用','展示面向企业客户问题的自动响应流程。','讨论部署与检索策略，不涉及高校学生或学习结果。'],
+['AI 辅助文献阅读中的认知负荷与理解监控','林知远、段亦舟','2025','实验研究','文献阅读','研究摘要生成与结构化提问对学术阅读的影响。','在本科阅读任务中观察概念关系重建、认知负荷报告与事实核查。'],
+['生成式 AI 与学术诚信：一项规范性讨论','陈予安、梁书禾','2023','观点文章','学术诚信','讨论课堂中合理使用生成式 AI 的规范框架。','提供概念分析而非学生学习过程的实证材料，需根据综述范围决定是否保留。'],
+['多模态学习助手在工程课程中的协作支持','许书言、陆景行','2025','案例研究','协作学习','探索图文交互在工程项目学习中的作用。','分析小组设计记录与反思材料，关注沟通、任务分配和知识整合。'],
+['本科生对 AI 错误解释的识别与修正','沈若溪、赵清和','2024','行为实验','错误识别','观察学生面对具有说服力的错误解释时如何判断。','使用预设错误的演示材料，考察先验知识、解释质量与核查方式。'],
+['面向高校个性化复习的生成式测验工具','何念、许书言','2025','设计研究','复习测验','探索根据错题生成变式练习的学习支持方式。','结合工具原型与小规模课堂观察，分析反馈与题目质量的限制。'],
+['在线课程中的 AI 学习规划与坚持行为','梁书禾、周一宁','2024','纵向观察','学习规划','考察学习规划建议与学生实际执行之间的关系。','收集计划调整和反思记录，讨论建议可行性与自主性的平衡。'],
+['大模型参数压缩方法的比较分析','段亦舟、李明川','2023','算法研究','模型压缩','比较若干模型压缩方案的技术特点。','评价计算资源与推理表现，不涉及教育应用。'],
+['人机协作概念图对大学生知识整合的支持','陆景行、陈予安','2025','对照研究','知识整合','研究学生修订模型生成概念图时的知识关联活动。','对比独立制图与人机协作制图，结合口头解释检验知识结构。'],
+['大学生对 AI 学习建议的依赖及其调节机制','赵清和、何念','2024','访谈研究','学习依赖','探索学习者为何接受或拒绝模型建议。','利用访谈与情境任务识别核查习惯、信任来源与自主判断的条件。'],
+['无障碍视角下的生成式学习支持：高校学生的使用经验与设计需求','陈予安、沈若溪','2025','质性研究','无障碍','关注不同学习需求的高校学生如何使用生成式工具。','通过经验叙述讨论内容重述、交互控制、可访问性与教学支持的边界。']];
+const papers=seeds.map((s,i)=>({id:i+1,title:s[0],authors:s[1],year:s[2],method:s[3],keyword:s[4],abstract:s[5]+s[6]+'本条为虚构演示材料：不提供真实样本量、统计结果或可引用结论。',source:['学习科学研究（演示）','数字教育观察（演示）','高校教学实践（演示）'][i%3]}));
+const $=id=>document.getElementById(id), KEY='zhixu.screen.v1', names={pending:'待筛选',included:'已纳入',excluded:'已排除'};
+let state={version:1,decisions:{},history:[]}, filter='all', selected=new Set(), active=1, ready=false, failNext=false, pendingRetry=null, rawBad=null, timer;
+const status=(id)=>state.decisions[id]||'pending';
+const visible=()=>{let q=$('search').value.trim().toLocaleLowerCase();return papers.filter(p=>(filter==='all'||status(p.id)===filter)&&[p.title,p.authors,p.keyword,p.abstract,p.year,p.method].join(' ').toLocaleLowerCase().includes(q))};
+function validMap(m){return m&&typeof m==='object'&&!Array.isArray(m)&&Object.entries(m).every(([k,v])=>papers.some(p=>String(p.id)===k)&&Object.keys(names).includes(v))}
+function valid(s){return s&&s.version===1&&validMap(s.decisions)&&Array.isArray(s.history)&&s.history.length<=30&&s.history.every(validMap)}
+function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3500)}
+function notice(text,buttons=[]){$('notice').replaceChildren();let p=document.createElement('div');p.textContent=text;$('notice').append(p);for(const [name,fn]of buttons){let b=document.createElement('button');b.textContent=name;b.onclick=fn;$('notice').append(b)}$('notice').hidden=false}
+function download(value,name){let url=URL.createObjectURL(new Blob([value],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function boot(delay=180,simulate=false){ready=false;$('workspace').hidden=true;$('loading').hidden=false;setTimeout(()=>{try{if(simulate)throw Error('演练读取失败');let raw=localStorage.getItem(KEY);if(raw){rawBad=raw;let parsed=JSON.parse(raw);if(!valid(parsed))throw Error('保存结构不兼容');state=parsed}rawBad=null;ready=true;$('notice').hidden=true;$('saveState').textContent='●  本地存储'}catch(e){$('saveState').textContent='本地记录读取失败';notice('无法读取本地决定。原始记录未覆盖；可重试，或下载原记录后重置此工作台。',[['重新读取',()=>boot()],['下载原记录',()=>download(rawBad||'未能读取原记录','知序-原始记录.json')],['重置本工作台',()=>{if(confirm('仅清除知序工作台的决定与撤销历史？此操作不可撤销。')){try{localStorage.removeItem(KEY);state={version:1,decisions:{},history:[]};boot()}catch(e){toast('存储仍不可用，请允许浏览器本地存储后重试')}}}]]);}finally{$('loading').hidden=true;$('workspace').hidden=!ready;render()}},delay)}
+function commit(next,message,after){try{if(failNext){failNext=false;throw Error('模拟写入失败')}localStorage.setItem(KEY,JSON.stringify(next));state=next;pendingRetry=null;$('notice').hidden=true;$('saveState').textContent='● 决定已保存到本机';after();render();toast(message)}catch(e){pendingRetry=()=>commit(next,message,after);$('saveState').textContent='保存失败 · 决定未更改';notice('保存失败，本次决定尚未生效，原决定和勾选已保留。请重试；持续失败时检查浏览器存储权限。',[['重试保存',()=>pendingRetry?.()],['放弃本次操作',()=>{pendingRetry=null;$('notice').hidden=true;$('saveState').textContent='已保留原决定';render()}]]);render()}}
+function decide(ids,value){if(!ready||pendingRetry)return;ids=ids.filter(id=>status(id)!==value);if(!ids.length){toast('这些文献已经是'+names[value]);return}let decisions={...state.decisions};ids.forEach(id=>decisions[id]=value);let next={version:1,decisions,history:[...state.history,{...state.decisions}].slice(-30)};commit(next,`${ids.length} 篇文献${names[value]} · 可撤销`,()=>selected.clear())}
+function undo(){if(!ready||!state.history.length||pendingRetry)return;commit({version:1,decisions:state.history.at(-1),history:state.history.slice(0,-1)},'已撤销上次操作',()=>selected.clear())}
+function render(){let list=visible();if(!list.some(p=>p.id===active))active=list[0]?.id??null;for(let s of Object.keys(names))$(s).textContent=papers.filter(p=>status(p.id)===s).length;let count=papers.filter(p=>status(p.id)!=='pending').length;$('progressbar').style.width=count/papers.length*100+'%';$('progressText').textContent=`已完成 ${count} / ${papers.length} 篇 · 按自己的节奏，逐篇判断`;$('undo').disabled=!ready||!state.history.length||!!pendingRetry;$('resultCount').textContent=`${list.length} 篇结果`;$('batch').hidden=!selected.size;$('selectedCount').textContent=`已选择 ${selected.size} 篇 · 仅当前结果`;$('selectAll').checked=list.length>0&&list.every(p=>selected.has(p.id));$('selectAll').indeterminate=selected.size>0&&!$('selectAll').checked;$('selectAll').disabled=!list.length||!ready||!!pendingRetry;for(let id of ['batchIn','batchOut','clearSelection','search'])$(id).disabled=!!pendingRetry||!ready;document.querySelectorAll('[data-filter]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.filter===filter));b.disabled=!!pendingRetry||!ready});
+$('list').innerHTML=list.length?list.map(p=>`<div class="row ${p.id===active?'active':''}"><input type="checkbox" aria-label="选择文献 ${p.id}" data-check="${p.id}" ${selected.has(p.id)?'checked':''} ${pendingRetry?'disabled':''}><div class="rowbody"><div class="rowtop"><span class="num">${String(p.id).padStart(3,'0')}</span><span class="status ${status(p.id)}">${names[status(p.id)]}</span></div><button class="titleBtn" data-open="${p.id}" ${p.id===active?'aria-current="true"':''}>${p.title}</button><div class="metadata">${p.authors} · ${p.year}</div><span class="tag">${p.method}</span><span class="tag">${p.keyword}</span></div></div>`).join(''):'<div class="empty"><div class="eyebrow">NO MATCHES</div><h2>没有符合条件的文献</h2><p>试试更短的关键词，或查看全部状态。</p><button id="clearFilters">清除搜索与筛选</button></div>';
+document.querySelectorAll('[data-check]').forEach(b=>b.onchange=()=>{b.checked?selected.add(+b.dataset.check):selected.delete(+b.dataset.check);let id=b.dataset.check;render();document.querySelector(`[data-check="${id}"]`)?.focus()});document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{active=+b.dataset.open;render();$('workspace').classList.add('reading');if(matchMedia('(max-width:700px)').matches){$('detailHeading').focus();$('workspace').scrollIntoView({block:'start'})}else document.querySelector(`[data-open="${active}"]`)?.focus()});$('clearFilters')?.addEventListener('click',()=>{$('search').value='';filter='all';selected.clear();render();$('search').focus()});renderDetail();updateCover(active,count)}
+function renderDetail(){let p=papers.find(p=>p.id===active);if(!p){$('detail').innerHTML='<div class="empty"><span class="eyebrow">READING DESK</span><h2>等待新的阅读线索</h2><p>调整左侧条件后，在这里继续阅读。</p></div>';$('workspace').classList.remove('reading');return}$('detail').innerHTML=`<button class="mobileBack" id="back">← 返回文献列表</button><div class="detailtop"><span class="eyebrow">PAPER　/　${String(p.id).padStart(3,'0')}</span><span class="demo">演示文献</span></div><div class="readingContent"><h2 id="detailHeading" tabindex="-1">${p.title}</h2><div class="authors">${p.authors}<br>${p.source} · ${p.year}</div><div><span class="tag">${p.method}</span><span class="tag">${p.keyword}</span></div><hr><h3 class="sectionTitle">摘要 / ABSTRACT</h3><p class="abstract">${p.abstract}</p><div class="criteria"><strong>筛选参考</strong>高校学生 · 生成式 AI 学习应用 · 学习过程或效果证据<br>信息不足时可保留待筛选，之后再判断。</div><div class="muted" style="font-size:12px;margin-bottom:12px">当前决定：<span class="status ${status(p.id)}">${names[status(p.id)]}</span></div></div><div class="actions"><button id="include" class="primary">✓ 纳入<span class="key">Alt I</span></button><button id="exclude" class="danger">− 排除<span class="key">Alt E</span></button><button id="reset">待筛选</button></div>`;for(let [id,s]of [['include','included'],['exclude','excluded'],['reset','pending']]){$(id).disabled=!!pendingRetry;$(id).onclick=()=>{decide([p.id],s);$(id)?.focus()}}$('back').onclick=()=>{$('workspace').classList.remove('reading');document.querySelector(`[data-open="${active}"]`)?.focus()}}
+$('search').oninput=()=>{selected.clear();render()};$('filters').onclick=e=>{let b=e.target.closest('[data-filter]');if(b){filter=b.dataset.filter;selected.clear();render()}};$('selectAll').onchange=e=>{selected=e.target.checked?new Set(visible().map(p=>p.id)):new Set();render();$('selectAll').focus()};$('clearSelection').onclick=()=>{selected.clear();render();$('selectAll').focus()};$('batchIn').onclick=()=>{decide([...selected],'included');$('selectAll').focus()};$('batchOut').onclick=()=>{decide([...selected],'excluded');$('selectAll').focus()};$('undo').onclick=undo;$('export').onclick=()=>download(JSON.stringify(state,null,2),'知序-决定备份.json');$('testLoad').onclick=()=>boot(1500);$('testRead').onclick=()=>boot(180,true);$('testFail').onclick=()=>{failNext=true;$('testStatus').textContent='已开启演练：下一次决定或撤销将保存失败，仅生效一次。';toast('下一次保存将模拟失败')};document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable)return;if(e.altKey&&['i','e'].includes(e.key.toLowerCase())&&active&&ready){e.preventDefault();decide([active],e.key.toLowerCase()==='i'?'included':'excluded')}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo()}});const art=$('art'), ctx=art.getContext('2d'), motion=$('motion'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
+let running=!reduce.matches, w=1,h=1,phase=0,lastTime=0,frame=0,target=0,pose=0,hover=0,aim=0,lastId=-1,done=-1;
+const TAU=Math.PI*2, palettes=[
+ ['#14119e','#284bff','#8577ff','#fa86c8','#ff4d17','#ff9a18'],
+ ['#171463','#4118ef','#b549ff','#fe2d89','#ff4920','#feb837'],
+ ['#111c48','#006cc4','#16c9c0','#c2eb69','#f2c735','#ff5c20'],
+ ['#431020','#b31956','#ff4d29','#ffba41','#8778ee','#1626ba']
+];
+function mix(a,b,t){return a.map((v,i)=>Math.round(v+(b[i]-v)*t))}
+const colors=palettes.map(p=>p.map(c=>c.slice(1).match(/../g).map(x=>parseInt(x,16))));
+function tone(p,u){let v=Math.min(4.999,Math.max(0,u*5)),k=Math.floor(v);return mix(colors[p][k],colors[p][k+1],v-k)}
+function ink(c,a){return 'rgb('+c.map(v=>Math.round(v*a)).join(',')+')'}
+function draw(){
+ ctx.clearRect(0,0,w,h);
+ const mobile=w<=700,cx=w*(mobile?.815:.65),span=w*(mobile?.365:.423),a=Math.floor(pose),b=a+1,blend=pose-a;
+ const t=phase+pose*1.83+hover*.55;
+ ctx.save();ctx.translate(cx,h*.5);
+ // A travelling twist changes the silhouette of each cut sheet.
+ const n=mobile?85:145;
+ for(let j=0;j<n;j++){
+  const u=j/(n-1),q=u*TAU,theta=q*1.12+t*.82+Math.sin(q*1.5-phase)*.28;
+  const x=(u-.5)*span,y=h*(.17*Math.sin(q+t*.64)-.14*(u-.5));
+  const rad=h*(mobile?.77:.91)*(.51+.14*Math.sin(q*1.5+t)+.065*Math.cos(q*2-phase));
+  const dx=Math.cos(theta)*Math.min(w*(mobile?.098:.078),h*.49),dy=rad*Math.sin(theta);
+  const ex=Math.sin(theta)*Math.min(w*.055,h*.31),ey=-rad*.62*Math.cos(theta);
+  const c=mix(tone((a%4+4)%4,u),tone((b%4+4)%4,u),blend);
+  const g=ctx.createLinearGradient(x-dx-ex,y-dy-ey,x+dx+ex,y+dy+ey+.001);
+  g.addColorStop(0,ink(c,1.13));g.addColorStop(.3,ink(c,.97));g.addColorStop(.64,ink(c,.4));g.addColorStop(1,ink(c,1.14));
+  ctx.beginPath();ctx.moveTo(x-dx-ex,y-dy-ey);ctx.lineTo(x+dx-ex,y+dy-ey);ctx.lineTo(x+dx+ex,y+dy+ey);ctx.lineTo(x-dx+ex,y-dy+ey);ctx.closePath();
+  ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='rgba(17,12,17,.90)';ctx.lineWidth=mobile?.68:1.06;ctx.stroke();
+ }
+ ctx.restore();ctx.fillStyle=texture;ctx.fillRect(0,0,w,h);
+}
+// A small, deterministic ink grain stays fixed as the paper moves beneath it.
+const grain=document.createElement('canvas');grain.width=grain.height=144;
+const gctx=grain.getContext('2d'),pixels=gctx.createImageData(144,144);
+let seed=714;
+for(let i=0;i<pixels.data.length;i+=4){
+ seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+ const c=seed&256?255:0;
+ pixels.data.set([c,c,c,seed%17],i);
+}
+gctx.putImageData(pixels,0,0);
+const texture=ctx.createPattern(grain,'repeat');
+function schedule(){if(!frame&&!document.hidden)frame=requestAnimationFrame(tick)}
+function tick(now){frame=0;let dt=Math.min(.05,(now-lastTime)/1000);if(dt<.027&&running){schedule();return}lastTime=now;
+ if(running)phase+=dt*.64;
+ pose+=(target-pose)*(1-Math.exp(-5.5*dt));hover+=(aim-hover)*(1-Math.exp(-5*dt));
+ if(!running){pose=target;hover=0}
+ draw();if(running)schedule()
+}
+function resize(){w=art.clientWidth;h=art.clientHeight;let d=Math.min(2,devicePixelRatio);art.width=Math.round(w*d);art.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);draw()}
+new ResizeObserver(resize).observe(art);
+art.addEventListener('pointermove',e=>aim=e.clientX/w-.5);art.addEventListener('pointerleave',()=>aim=0);
+document.addEventListener('visibilitychange',schedule);
+function playback(on){running=on;motion.textContent=on?'Ⅱ':'▶';motion.title=on?'暂停封面动画':'播放封面动画';motion.setAttribute('aria-label',motion.title);schedule()}
+motion.onclick=()=>playback(!running);reduce.addEventListener('change',()=>playback(!reduce.matches));playback(running);
+function updateCover(id,count){
+ for(const button of document.querySelectorAll('[data-filter]')){
+  const key=button.dataset.filter;let num=button.querySelector('small');
+  if(!num){num=document.createElement('small');button.append(num)}
+  num.textContent=$(key==='all'?'total':key).textContent
+ }
+ $('fig').textContent='FIG. '+String(id||0).padStart(2,'0');
+ if(lastId!==id||done!==count){
+  target=((id||1)-1)%4+count*.28;
+  if(!reduce.matches&&lastId!==-1){
+   if(lastId!==id)$('detail').querySelector('.readingContent')?.animate([{opacity:.1,transform:'translateY(13px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
+   if(done!==count)$('progressbar').animate([{filter:'brightness(2)',transform:'scaleY(2.5)'},{filter:'none',transform:'none'}],{duration:470});
+  }
+  lastId=id;done=count;schedule();
+ }
+}
+
+boot();
+</script></body></html>

@@ -1,0 +1,148 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FAULTLINE / 断层 · 缺陷分诊台</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--hot:#ff602c;--dim:#aaa9a5;--rule:#333336;--mono:Consolas,"Courier New",monospace;--pad:clamp(18px,4vw,84px)}
+body{margin:0;background:#101012;color:#f6f4ed;font:14px/1.55 Arial,"Microsoft YaHei",sans-serif}
+button,input,select{font:inherit;color:inherit}button,select,input[type=search]{background:#202023;border:1px solid #424244;border-radius:5px;padding:8px 14px;min-height:38px}button,select,input[type=checkbox]{cursor:pointer}button:hover:not(:disabled),select:hover{border-color:var(--hot);background:#33231f}button:disabled{opacity:.46;cursor:default}input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:var(--hot)}:focus-visible{outline:2px solid #ffc093;outline-offset:2px}
+header,footer,.bar,.stats,.meta,.list-head,.batch,.detail-footer,.toolbar,.brand,.right,.panelname{display:flex;align-items:center;gap:12px}header,footer,.list-head{justify-content:space-between}
+header{height:62px;padding:0 var(--pad);background:#0c0c0e;border-bottom:1px solid #29292a} .brand{font-weight:bold;letter-spacing:.07em}.brand svg{width:40px}.micro,.tag,.panelname b,.coordinate{font:11px var(--mono);letter-spacing:.1em}.micro{color:var(--dim)}.right .micro:before,.tag:before{content:'';display:inline-block;width:7px;height:7px;margin-right:9px;border-radius:100%;background:var(--hot);box-shadow:0 0 10px #ff5028}.right button{font-size:13px;background:transparent;min-height:32px;padding:5px 11px}
+.hero{height:clamp(327px,40vh,480px);position:relative;overflow:hidden;isolation:isolate;background:#09090b;border-bottom:1px solid #42352f}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.intro{position:absolute;left:var(--pad);top:14%;pointer-events:none}
+.tag{color:#ff8252;font-weight:bold;letter-spacing:.19em}
+h1{font:italic 1000 clamp(58px,6.9vw,136px)/1 Arial,sans-serif;letter-spacing:-.051em;margin:14px 0 9px -0.055em;transform:scaleX(.84);transform-origin:left;-webkit-text-stroke:.009em #f6f4ed}
+.desc{font-size:15px;letter-spacing:.055em;color:#ccc9c5}
+.stats{position:absolute;bottom:11%;left:var(--pad);gap:0}.stats div{min-width:clamp(86px,7.7vw,155px);border-right:1px solid #3c3736;padding:0 17px}.stats div:first-child{padding-left:0}.stats div:last-child{border:none}
+.stats strong{display:block;font:500 36px/1 var(--mono);letter-spacing:-.07em;font-variant-numeric:tabular-nums}.stats small{display:block;color:#bfbab4;margin-top:6px}.stats .alert strong{color:#ff6935}
+.coordinate{position:absolute;bottom:11px;right:var(--pad);color:#d0b1a6;text-shadow:0 1px 5px #000;font-size:10px}
+.pin{position:absolute;translate:-50% -100%;white-space:nowrap;background:#120f0ef5;min-height:30px;padding:5px 9px;border:1px solid #805244;border-radius:2px;font:12px var(--mono);box-shadow:0 3px 18px #0007;transition:color .25s,background .25s}
+.pin:after{content:'';position:absolute;top:100%;left:50%;height:var(--stem);width:1px;background:#ffad89}
+.pin i{position:absolute;left:50%;top:calc(100% + var(--stem));translate:-50% -50%;width:9px;height:9px;background:#fff4bc;box-shadow:0 0 0 4px #ff603950,0 0 13px #ff602e;border-radius:50%}
+.pin[aria-pressed=true],.pin[aria-pressed=true]:hover{background:var(--hot);color:#140e0b;border-color:#ff885a;font-weight:bold}.pin[aria-pressed=true] i:after{content:'';position:absolute;inset:-10px;border:1px solid #fff6d4;border-radius:50%;animation:pulse 1.85s infinite}
+@keyframes pulse{from{transform:scale(.4)}to{transform:scale(1.65);opacity:0}}
+main{padding:24px var(--pad) 12px;max-width:2200px;margin:auto}.workspace{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);border:1px solid var(--rule);height:clamp(495px,62vh,850px);background:#161618}
+.queue,.detail{display:flex;flex-direction:column;min-height:0;min-width:0}.queue{border-right:1px solid var(--rule)}.panelname{font-size:17px;font-weight:bold;margin:18px 22px 12px}.panelname b{color:#999}.toolbar{margin:0 22px 12px}.search{flex:1;min-width:0}input[type=search]{width:100%;background:#0f0f11}.list-head{padding:8px 22px;color:#bbb;font-size:12px;border-bottom:1px solid var(--rule)}.list-head label{display:flex;gap:12px;align-items:center;cursor:pointer;min-height:25px}
+.list,.detail-body{overflow:auto;scrollbar-color:#555 #19191b;flex:1}.row{display:flex;align-items:center;gap:12px;padding:0 22px;border-bottom:1px solid #302f31;position:relative}.row:hover{background:#202023}.row.active{background:linear-gradient(95deg,#40251a,#201c1b);box-shadow:inset 3px 0 var(--hot)}button.open{border:none;background:none!important;text-align:left;flex:1;padding:14px 0;min-width:0}.meta{font:12px var(--mono);color:#bdbbb8;gap:9px}.priority,.status{font:600 12px/1.55 Arial;padding:2px 7px;border-radius:3px;background:#343337;color:#d9d6d2}.p0,.pending{color:#ff855b;background:#46251b}.p1{color:#f9ca75;background:#3a301d}.scheduled{color:#90e1cc;background:#183630}.status{margin-left:auto}.row-title{font-weight:600;font-size:16px;margin:5px 0 7px}
+.detail-body{padding:25px 30px}.detail-body .meta{padding-right:1px}h2{font-size:clamp(22px,2vw,37px);line-height:1.36;letter-spacing:-.025em;margin:17px 0 20px;outline:0}.detail-meta{display:grid;grid-template-columns:1fr 1.2fr;gap:16px;padding:18px 0;border-block:1px solid var(--rule)}.detail-meta small{display:block;margin-bottom:4px;color:#aaa}.detail-meta div:first-child{color:#ff986e}h3{font-size:14px;margin:20px 0 7px}h3:before{content:'//';color:var(--hot);font:700 15px var(--mono);margin-right:9px}ol{padding-left:24px}li::marker{color:#ff995d}li,.impact,p{color:#cecbc7;line-height:1.8}p{margin:5px 0}.muted,footer,small{color:#b5b2ad}.batch,.detail-footer{border-top:1px solid var(--rule);padding:13px 22px;min-height:68px;background:#19191b}.batch span,.detail-footer small{margin-right:auto}.primary,.primary:hover:not(:disabled){background:var(--hot);border-color:var(--hot);color:#120f0d;font-weight:bold}.primary:hover:not(:disabled){background:#ff8e62}
+.back,.hidden{display:none}.empty{padding:40px 20px;text-align:center}.empty strong{display:block;margin-bottom:10px}.empty button{margin-top:18px}.notice,#live:not(:empty){padding:12px 16px;background:#382519;margin-bottom:15px}.notice button{margin:5px}footer{font-size:12px;padding-top:14px}kbd{font-family:var(--mono)}.detail-body{animation:enter .3s ease-out}@keyframes enter{from{opacity:.4;transform:translateY(7px)}}
+@media(max-width:1050px){.stats div{min-width:70px;padding:0 10px}.intro{top:18%}.desc{font-size:13px}.toolbar,.detail-body{padding-inline:16px}.toolbar{margin-inline:0}.brand .micro,.right .micro{display:none}.pin{font-size:10px;padding:4px}.detail-meta{grid-template-columns:1fr}}
+@media(max-width:760px){:root{--pad:16px}header{height:58px}.brand{gap:5px;font-size:13px}.brand svg{width:29px}.right{gap:5px}.right button{padding:6px 8px;font-size:12px}#undo span{display:none}.hero{height:440px}.intro{top:21px}.tag{font-size:9px}h1{font-size:clamp(52px,13vw,70px);margin-top:8px}.desc{display:none}.stats{left:0;width:100%;bottom:14px;justify-content:center}.stats div,.stats div:first-child{width:24%;min-width:0;text-align:center;padding:0}.stats strong{font-size:26px}.coordinate{bottom:90px;font-size:8px}.workspace{display:block;height:auto}.queue{height:clamp(445px,74vh,730px);border:none}.detail,.mobile-detail .queue,.hint{display:none}.workspace.mobile-detail .detail{display:flex;min-height:410px;max-height:82vh}.back{display:block;margin-bottom:15px}.detail-meta{grid-template-columns:1fr 1fr}.row,.list-head,.batch,.detail-footer{padding-inline:12px}.toolbar{padding-inline:12px;gap:6px}.toolbar select,.batch button,.detail-footer button{padding-inline:9px}.panelname{margin-left:12px}.row-title{font-size:14px}.meta{gap:5px}.pin{font-size:10px}main{padding-top:15px}.stats small{font-size:11px}footer{padding-bottom:15px}}
+@media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}}
+.paused .pin i:after{animation:none}.pin{transition:color .25s,background .25s,top .45s ease-out}#detailTitle:focus-visible{outline:1px dotted #fc9}.pin i{pointer-events:none}</style></head><body>
+<header><div class="brand"><svg viewBox="0 0 48 32" aria-hidden="true"><path fill="#ff602c" d="M0 29L16 3h8L8 29zm13 0L29 3h8L21 29zm13 0L42 3h6L32 29z"/></svg>断层 / 缺陷分诊<span class="micro"> &nbsp; SIGNAL DESK</span></div><div class="right"><span class="micro">本地演示 · 合成工单</span><button id="motion">暂停动效</button><button id="undo" disabled>↶ 撤销<span>上次操作</span></button></div></header>
+<section class="hero" aria-label="工单优先级动态地形，点击信标查看工单"><canvas aria-hidden="true"></canvas>
+<div class="intro"><div class="tag">INCIDENT TOPOGRAPHY &nbsp; / &nbsp; 01</div><h1>FAULTLINE</h1><div class="desc">缺陷信号地形图　/　点击峰值标记，定位工单</div></div>
+<div id="pins"></div><div class="coordinate">PRIORITY MAP &nbsp; + &nbsp; SYNTHETIC DATA</div>
+<section class="stats" aria-label="工单概览"><div><strong id="total"></strong><small>全部工单</small></div><div class="alert"><strong id="urgent"></strong><small>高优待分诊</small></div><div><strong id="scheduled"></strong><small>已安排修复</small></div><div><strong id="deferred"></strong><small>已暂缓</small></div></section></section><main>
+<div id="notice" class="notice hidden" role="alert"></div><div id="live" role="status" aria-live="polite"></div>
+<div class="workspace" id="workspace"><section class="queue" aria-label="工单队列"><div class="panelname">工单队列 <b> / QUEUE</b></div><div class="toolbar"><div class="search"><input id="search" type="search" placeholder="搜索工单、模块、负责人" aria-label="搜索工单"></div><div class="filters"><label><select aria-label="状态" id="filter"><option value="all">全部状态</option><option value="pending">待分诊</option><option value="scheduled">已安排修复</option><option value="deferred">已暂缓</option></select></label><span class="muted" style="font-size:11px"></span></div></div><div class="list-head"><label><input id="all" type="checkbox">选择当前结果</label><span id="count"></span></div><div class="list" id="list"></div><div class="batch"><span id="selected">已选 0 项</span><button id="batchFix" class="primary" disabled>安排修复</button><button id="batchDefer" disabled>暂缓</button></div></section><section id="detail" class="detail" aria-label="工单详情"></section></div>
+<footer><span>仅保存在此浏览器 · 不连接服务器</span><span class="hint">Tab 导航 · Enter 打开 · <kbd>/</kbd> 搜索 · Esc 返回列表</span></footer></main>
+<script>
+'use strict';
+const DATA=[
+['BUG-1042','支付成功后订单仍停留在待支付','P0','支付与订单','林澈','全部用户 · 订单确认', '支付回调延迟时，已付款订单没有更新状态，用户可能重复付款。',['创建订单并完成支付','立即返回订单详情','等待 30 秒后刷新页面'],'订单状态更新为「已支付」，显示支付流水。','仍显示「待支付」，且付款按钮可再次点击。','pending'],
+['BUG-1038','成员权限变更后仍可访问管理页面','P1','权限管理','周宁','团队管理员 · 权限回收','成员降级后旧页面仍可进入管理入口，需要核查权限生效路径。',['使用管理员身份打开成员设置','由另一位管理员将该成员改为只读','原窗口刷新并访问管理页面'],'只读成员无法访问管理页面。','原窗口仍展示可编辑的管理界面。','pending'],
+['BUG-1045','弱网重试导致同一附件重复上传','P1','文件协作','许言','弱网用户 · 文件上传','一次上传产生两份附件，增加用户辨认和清理成本。',['上传一个 8 MB 文件','上传期间切换到弱网','点击重试并等待完成'],'列表中只出现一份附件。','同名附件出现两次。','pending'],
+['BUG-1031','导出大批量报表时页面停止响应','P1','数据报表','林澈','运营人员 · 月度报表','导出超过一万条记录时主线程被占用，其他页面操作无响应。',['打开月度报表','选择全部记录','点击导出 CSV'],'导出期间仍可操作页面。','页面卡住约 20 秒。','scheduled'],
+['BUG-1040','手机端筛选浮层遮挡确认按钮','P2','移动端','陈禾','手机用户 · 列表筛选','小屏幕上无法完成多条件筛选。',['在 320 px 宽屏幕打开列表','展开筛选并选择多个条件','滚动到浮层底部'],'确认按钮完整可见并可点击。','按钮被底部导航遮挡。','pending'],
+['BUG-1036','跨日任务的截止日期显示提前一天','P2','任务管理','周宁','跨时区团队 · 截止日期','日期显示与创建时选择值不一致。',['创建次日到期任务','切换设备时区','重新打开任务详情'],'按约定时区显示截止日期。','部分时区显示为前一天。','pending'],
+['BUG-1029','搜索词含空格时遗漏匹配结果','P2','全局搜索','许言','全体成员 · 搜索','前后空格导致原本匹配的任务消失。',['输入带前后空格的任务名','提交搜索','与无空格结果对比'],'自动忽略首尾空格。','出现空结果。','scheduled'],
+['BUG-1043','长项目名称在侧栏中与菜单按钮重叠','P2','工作空间','陈禾','多项目团队 · 导航','长名称使菜单按钮难以点击，影响项目切换。',['创建名称超过 30 字的项目','收窄窗口','打开侧边导航'],'名称截断并保留菜单区域。','文字覆盖菜单图标。','pending'],
+['BUG-1024','通知已读计数刷新后未同步','P2','消息通知','周宁','全体成员 · 通知','已读计数与实际未读消息数量不一致。',['标记所有消息已读','刷新页面','查看导航角标'],'角标归零。','角标恢复之前的数量。','deferred'],
+['BUG-1033','空看板缺少新建任务引导','P3','任务管理','陈禾','新成员 · 首次使用','空白区域没有说明，用户不易发现创建入口。',['新建空项目','进入看板视图','查看页面中央'],'显示空状态说明及创建入口。','仅显示空白列。','pending'],
+['BUG-1027','深色模式下图表图例对比度不足','P3','数据报表','许言','深色模式用户 · 图表','次要图例颜色过暗，阅读困难。',['切换深色模式','进入趋势图表','查看灰色图例'],'图例文字清晰可读。','图例与背景难以区分。','deferred'],
+['BUG-1021','复制链接成功提示消失过快','P3','文件协作','林澈','全体成员 · 分享','成功提示短暂闪现，用户容易重复点击。',['打开文件详情','点击复制链接','观察反馈提示'],'提示保留足够阅读时间。','提示不足半秒就消失。','pending']
+].map(([id,title,priority,module,owner,scope,impact,steps,expected,actual,status])=>({id,title,priority,module,owner,scope,impact,steps,expected,actual,status}));
+const KEY='faultline-demo-v1', names={pending:'待分诊',scheduled:'已安排修复',deferred:'已暂缓'}, $=id=>document.getElementById(id);
+let state, selected=new Set(), active=DATA[0].id, blocked=false,pending=null,rawBad=null;
+const initial=()=>({version:1,statuses:Object.fromEntries(DATA.map(x=>[x.id,x.status])),history:[]});
+const validStatuses=o=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===DATA.length&&DATA.every(t=>Object.hasOwn(o,t.id)&&Object.hasOwn(names,o[t.id]));
+function valid(s){return s&&s.version===1&&validStatuses(s.statuses)&&Array.isArray(s.history)&&s.history.length<=30&&s.history.every(h=>h&&typeof h.label==='string'&&validStatuses(h.before));}
+function load(){try{let raw=localStorage.getItem(KEY);let next=raw===null?initial():JSON.parse(raw);if(!valid(next))throw Error('invalid');state=next;blocked=false;rawBad=null;hideNotice();render();}catch(e){state=initial();blocked=true;try{rawBad=localStorage.getItem(KEY)}catch{}showReadError();render();}}
+function showReadError(){$('notice').classList.remove('hidden');$('notice').innerHTML='<strong>无法读取本地记录，已暂停所有修改。</strong> 当前只展示合成样例，原记录未覆盖。<br><button id="retryRead">重新读取</button><button id="backup">导出原始记录</button><button id="reset">重置本工具数据</button>';$('retryRead').onclick=load;$('backup').disabled=rawBad===null;$('backup').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rawBad],{type:'text/plain'}));a.download='triage-recovery.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('reset').onclick=()=>{if(!confirm('仅重置本工具的工单状态和撤销历史。请先导出需要保留的原始记录。继续？'))return;try{if(rawBad!==null)localStorage.setItem(KEY+'-recovery',rawBad);localStorage.setItem(KEY,JSON.stringify(initial()));say('已重置合成工单；原始记录已保留在本工具恢复键中。')}catch{say('重置失败，请检查浏览器存储权限后重试。')}};}
+function hideNotice(){$('notice').classList.add('hidden');$('notice').replaceChildren()}
+function say(s){$('live').textContent=s}
+function results(){let q=$('search').value.trim().toLowerCase(),f=$('filter').value;return DATA.filter(t=>(f==='all'||state.statuses[t.id]===f)&&[t.id,t.title,t.module,t.owner,t.impact].join(' ').toLowerCase().includes(q));}
+function render(){let rows=results();if(!rows.some(t=>t.id===active))active=rows[0]?.id||null;$('total').textContent=DATA.length;$('urgent').textContent=DATA.filter(t=>['P0','P1'].includes(t.priority)&&state.statuses[t.id]==='pending').length;for(let s of ['scheduled','deferred'])$(s).textContent=DATA.filter(t=>state.statuses[t.id]===s).length;$('count').textContent=rows.length+' 项工单';$('list').innerHTML=rows.length?rows.map(t=>`<div class="row ${active===t.id?'active':''}"><input type="checkbox" aria-label="选择 ${t.id}" data-select="${t.id}" ${selected.has(t.id)?'checked':''}><button class="open" data-open="${t.id}" aria-current="${active===t.id?'true':'false'}"><div class="meta"><span class="priority ${t.priority.toLowerCase()}">${t.priority}${t.priority==='P0'?' 紧急':t.priority==='P1'?' 高':''}</span><span>${t.id}</span><span class="status ${state.statuses[t.id]}">${names[state.statuses[t.id]]}</span></div><div class="row-title">${t.title}</div><div class="meta">${t.module}<span>·</span>${t.owner}<span>·</span>合成示例</div></button></div>`).join(''):'<div class="empty"><strong>没有匹配的工单</strong>试试其他关键词，或清除筛选条件。<br><button id="clear">清除搜索与筛选</button></div>';document.querySelectorAll('[data-select]').forEach(el=>{el.disabled=blocked||!!pending;el.onchange=()=>{el.checked?selected.add(el.dataset.select):selected.delete(el.dataset.select);selection()}});document.querySelectorAll('[data-open]').forEach(el=>el.onclick=()=>{active=el.dataset.open;render();$('workspace').classList.add('mobile-detail');$('detailTitle').focus({preventScroll:true});if(innerWidth<=760)$('workspace').scrollIntoView({block:'start'})});if($('clear'))$('clear').onclick=()=>{$('search').value='';$('filter').value='all';filterChanged();$('search').focus()};renderDetail();selection();signal();$('undo').disabled=blocked||!!pending||!state.history.length;}
+function selection(){let rows=results();$('selected').textContent='已选 '+selected.size+' 项';$('all').checked=rows.length>0&&rows.every(t=>selected.has(t.id));$('all').indeterminate=selected.size>0&&!$('all').checked;$('all').disabled=!rows.length||blocked||!!pending;for(let id of ['batchFix','batchDefer'])$(id).disabled=!selected.size||blocked||!!pending;}
+function renderDetail(){let t=DATA.find(t=>t.id===active);if(!t){$('workspace').classList.remove('mobile-detail');$('detail').innerHTML='<div class="empty"><strong>暂无可查看的详情</strong>匹配的工单会显示在这里。</div>';return}$('detail').innerHTML=`<div class="detail-body"><button class="back" id="back">← 返回工单列表</button><div class="meta"><span class="priority ${t.priority.toLowerCase()}">${t.priority} ${t.priority==='P0'?'紧急':t.priority==='P1'?'高优先级':'一般优先级'}</span><span>${t.id}</span><span> / 缺陷详情</span></div><h2 id="detailTitle" tabindex="-1">${t.title}</h2><div class="detail-meta"><div><small>分诊状态</small>${names[state.statuses[t.id]]}</div><div><small>模块 / 负责人</small>${t.module} / ${t.owner}</div><div><small>复现环境</small>Web 2.8.0 · 合成环境</div><div><small>影响范围</small>${t.scope}</div></div><h3>影响评估</h3><div class="impact">${t.impact}</div><h3>复现步骤</h3><ol>${t.steps.map(s=>'<li>'+s+'</li>').join('')}</ol><h3>预期结果</h3><p>${t.expected}</p><h3>实际结果</h3><p>${t.actual}</p><p class="muted">示例数据说明：人物、版本与缺陷均为合成内容。</p></div><div class="detail-footer"><small>仅操作当前工单</small><button id="fix" class="primary" ${blocked||pending?'disabled':''}>安排修复</button><button id="defer" ${blocked||pending?'disabled':''}>暂缓</button></div>`;$('fix').onclick=()=>decide([active],'scheduled','fix');$('defer').onclick=()=>decide([active],'deferred','defer');$('back').onclick=back;}
+function back(){$('workspace').classList.remove('mobile-detail');let el=document.querySelector(`[data-open="${active}"]`);(el||$('search')).focus()}
+function filterChanged(){selected.clear();render();say('筛选已更新，批量选择已清空。')}
+function decide(ids,status,focus){if(blocked||pending)return;let changed=ids.filter(id=>state.statuses[id]!==status);if(!changed.length){say('所选工单已经是此状态，无需重复安排。');return}let next=JSON.parse(JSON.stringify(state));next.history.push({before:{...state.statuses},label:`${names[status]} ${changed.length} 项工单`});next.history=next.history.slice(-30);changed.forEach(id=>next.statuses[id]=status);commit(next,`${changed.length} 项工单${names[status]}，已保存。`,focus)}
+function commit(next,message,focus){try{localStorage.setItem(KEY,JSON.stringify(next));state=next;pending=null;selected.clear();hideNotice();render();say(message);let el=$(focus);if(el&&!el.disabled)el.focus();else $('undo').disabled?$('search').focus():$('undo').focus();}catch{pending={next,message,focus};render();$('notice').classList.remove('hidden');$('notice').innerHTML='<strong>保存失败，工单状态尚未更改。</strong> 待提交操作已保留，其他修改已暂停。<button id="retrySave">重试保存</button><button id="cancelSave">放弃本次操作</button>';$('retrySave').onclick=()=>commit(pending.next,pending.message,pending.focus);$('cancelSave').onclick=()=>{pending=null;hideNotice();render();say('已放弃未保存的操作，原状态保持不变。');$('search').focus()};$('retrySave').focus();}}
+$('search').oninput=filterChanged;$('filter').onchange=filterChanged;$('all').onchange=e=>{selected=e.target.checked?new Set(results().map(t=>t.id)):new Set();render()};$('batchFix').onclick=()=>decide([...selected],'scheduled','batchFix');$('batchDefer').onclick=()=>decide([...selected],'deferred','batchDefer');$('undo').onclick=()=>{if(blocked||pending||!state.history.length)return;let next=JSON.parse(JSON.stringify(state)),last=next.history.pop();next.statuses=last.before;commit(next,'已撤销：'+last.label+'。','undo')};document.addEventListener('keydown',e=>{let editing=/INPUT|SELECT|TEXTAREA/.test(e.target.tagName);if(e.key==='/'&&!editing){e.preventDefault();$('search').focus()}if(e.key==='Escape'&&!editing)back()});window.addEventListener('storage',e=>{if(e.key===KEY){pending=null;selected.clear();say('其他窗口更改了本工具数据，已重新读取。')}});
+
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false}),mq=matchMedia('(prefers-reduced-motion:reduce)');
+let running=!mq.matches,W=0,H=0,L=0,B=0,A=0,V=0,clock=0,last=0,items=[],heights=[1,1,1],phase=[0,1,2],targets=[1,1,1],base=[],lastId='',flash=0;
+const pi=Math.PI, centers=[.28,.54,.79],peak=[.50,.70,.42],depth=[.57,.46,.54],spread=[.108,.112,.096],N=104,M=310;
+for(let j=0;j<N;j++){
+ const v=j/(N-1),a=[];
+ for(let i=0;i<=M;i++){
+  const u=i/M,f=Math.sin(pi*u)**.7,g=Math.sin(pi*v),p=u+.014*Math.sin(14*v+7*u)+.009*Math.sin(31*u-9*v);
+  const ridges=centers.map((c,k)=>Math.exp(-(((p-c+(v-depth[k])*(k===1?.27:-.19))/spread[k])**2+((v-depth[k])/.245)**2)));
+  a.push([u,f*g,.049*f*Math.sin(15*u+4*v)+.026*f*Math.cos(34*u-6*v),...ridges,Math.sin(37*u+v*7),Math.cos(37*u+v*7),Math.sin(17*u-15*v),Math.cos(17*u-15*v)]);
+ }
+ base.push(a);
+}
+function resize(){
+ W=canvas.clientWidth;H=canvas.clientHeight;const d=Math.min(2,devicePixelRatio);canvas.width=W*d;canvas.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+ const narrow=W<=760;L=narrow?-W*.036:W*.368;A=narrow?W*1.072:W*.65;B=narrow?280:H*.72;V=narrow?161:H*.69;draw()
+}
+function signal(){
+ const current=DATA.find(t=>t.id===active),pool=[...results()].sort((a,b)=>Number(state.statuses[a.id]!=='pending')-Number(state.statuses[b.id]!=='pending')||a.priority.localeCompare(b.priority));
+ const others=pool.filter(t=>t.id!==active);
+ items=[others[0],current,others[1]];
+ const key=items.map(t=>t?.id+'-'+state.statuses[t?.id]).join('/');
+ if(key===lastId)return;lastId=key;flash=1;
+ $('pins').replaceChildren();
+ items.forEach((t,k)=>{
+  targets[k]=!t?0:(state.statuses[t.id]==='pending'?1:.48)*(1-.085*Number(t.priority[1]));
+  if(!running)heights[k]=targets[k];
+  if(!t)return;
+  const el=document.createElement('button');el.className='pin';el.id='pin'+k;el.innerHTML=t.priority+' / '+t.id.slice(-4)+'<i></i>';el.title=t.title+' · '+names[state.statuses[t.id]];el.setAttribute('aria-label',el.title);el.setAttribute('aria-pressed',t.id===active);
+  el.onclick=()=>{active=t.id;render();$('workspace').classList.add('mobile-detail');$('detailTitle').focus({preventScroll:true});document.querySelector('[data-open="'+active+'"]')?.scrollIntoView({block:'nearest'});if(W>760)window.scrollTo(0,0);if(W<=760)$('workspace').scrollIntoView({block:'start',behavior:running?'smooth':'instant'})};
+  $('pins').append(el)
+ });
+ draw()
+}
+function draw(){
+ if(!W)return;
+ const g=ctx,t=clock,c=Math.cos(t*1.5),s=Math.sin(t*1.5),c2=Math.cos(t*.91),s2=Math.sin(t*.91);
+ g.fillStyle='#09090b';g.fillRect(0,0,W,H);
+ const glow=g.createRadialGradient(L+A*.54,B-V*.24,0,L+A*.54,B-V*.24,A*.49);glow.addColorStop(0,'#622213');glow.addColorStop(.56,'#231410');glow.addColorStop(1,'#09090b');g.fillStyle=glow;g.fillRect(L,0,A,H);
+ g.lineWidth=.55;g.strokeStyle='#98847538';g.beginPath();
+ for(let x=L+A*.05;x<W;x+=A*.1){g.moveTo(x,B-V*.95);g.lineTo(x,B+V*.35)}
+ for(let y=B-V*.95;y<B+V*.36;y+=V*.18){g.moveTo(L+A*.05,y);g.lineTo(W,y)}g.stroke();
+ for(let i=1;i<=160;i++){let x=L+A*((i*.6180339887)%1),y=B-V*((i*.41421356+t*.035)%1);g.fillStyle=i%4?'#ff6b303d':'#ffad6d88';g.fillRect(x,y,i%4?1:2,1.5)}
+ const amp=peak.map((p,k)=>p*heights[k]*(.94+.062*Math.sin(t*1.7+k*2)+flash*.06));
+ const sweep=(t*.12+.35)%1,marks=[];
+ for(let j=0;j<N;j++){
+  const v=j/(N-1),pts=base[j],y0=B+V*(v-.5)*.79,x0=L+A*(.5-v*.10-.45),dx=A*(.90+v*.2)/M;
+  g.beginPath();let top=0;
+  for(let i=0;i<=M;i++){
+   const p=pts[i],wave=p[6]*c-p[7]*s,w2=p[8]*c2-p[9]*s2;
+   const z=p[2]+p[1]*(.06+.041*wave+.06*w2)+(p[3]*amp[0]+p[4]*amp[1]+p[5]*amp[2])*(1+.09*wave-.06*w2);
+   const y=y0-V*z,x=x0+dx*i;
+   i?g.lineTo(x,y):g.moveTo(x,y);top=Math.max(top,z);
+   if(i===87||i===167||i===245){let k=i===87?0:i===167?1:2;if(!marks[k]||marks[k].y>y)marks[k]={x,y}}
+  }
+  const band=Math.exp(-Math.pow((v-sweep)*25,2)),power=Math.max(0,Math.min(1,(.35+top*.95)*Math.sin(pi*v)**.4+band*.48));
+  const grad=g.createLinearGradient(L,0,L+A,0);
+  for(const [u,h] of [[0,0],[.11,.29],[.24,.87],[.32,.51],[.41,.27],[.49,1],[.55,1.22],[.62,.53],[.70,.30],[.79,.88],[.87,.56],[1,.02]]){
+   const k=Math.max(0,power*h*(.88+.17*Math.sin(v*19+u*12+t*1.4))+(j%9===0?.095:0));
+   grad.addColorStop(u,'rgb('+Math.round(Math.min(255,45+530*k))+','+Math.round(11+57*k+132*Math.pow(k,3))+','+Math.round(8+12*k+90*Math.pow(k,4))+')')
+  }
+  g.lineWidth=j%9===0?1.75:1.05;g.strokeStyle=grad;g.stroke();
+  g.lineTo(x0+dx*M,B+V*.54);g.lineTo(x0,B+V*.54);g.closePath();g.fillStyle='#100c0b';g.fill();
+ }
+ const fade=g.createLinearGradient(0,B+V*.08,0,B+V*.41);fade.addColorStop(0,'#09090b00');fade.addColorStop(1,'#09090b');g.fillStyle=fade;g.fillRect(0,B+V*.08,W,H);
+ const edge=g.createLinearGradient(L,0,L+A*.16,0);edge.addColorStop(0,'#09090b');edge.addColorStop(1,'#09090b00');g.fillStyle=edge;g.fillRect(L-A*.1,0,A*.26,H);
+ for(let k=0;k<3;k++){const el=$('pin'+k);if(!el)continue;const {y}=marks[k],x=L+A*centers[k],top=Math.max(W<=760?145:48,B-V*(peak[k]*targets[k]+.31)),stem=Math.max(4,y-top);el.style.left=x+'px';el.style.top=top+'px';el.style.setProperty('--stem',stem+'px')}
+}
+function tick(now){if(!running)return;let dt=Math.min(.08,(now-last)/1000);if(dt>=.029){last=now;clock+=dt;flash*=Math.exp(-dt*5);heights=heights.map((h,k)=>h+(targets[k]-h)*(1-Math.exp(-dt*6)));draw()}frame=requestAnimationFrame(tick)}
+let frame;
+function motion(on){cancelAnimationFrame(frame);running=on;$('motion').textContent=on?'暂停动效':'播放动效';document.body.classList.toggle('paused',!on);if(on){last=performance.now();frame=requestAnimationFrame(tick)}else{heights=targets.slice();flash=0;draw()}}
+$('motion').onclick=()=>motion(!running);mq.addEventListener('change',e=>motion(!e.matches));
+new ResizeObserver(resize).observe(canvas);resize();motion(running);
+
+
+load();</script></body></html>
