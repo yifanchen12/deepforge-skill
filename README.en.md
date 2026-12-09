@@ -8,6 +8,20 @@
 
 New to skills? Think of a skill as a handbook your assistant can find and follow. It can include examples, checks and small programs the assistant can run.
 
+## One prompt with DeepForge → PHASE, an interactive motion poster studio
+
+[**Try it live**](https://yifanchen12.github.io/deepforge-skill/) · [Download the offline HTML](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/PHASE.html) · [Watch in HD](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/PHASE.mp4) · [Get the generated skill](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/offline-motion-poster.zip) · [How it was made](docs/PHASE.md#english)
+
+[![PHASE in Chrome. Changing the title, composition and palette during playback.](docs/phase.gif)](https://yifanchen12.github.io/deepforge-skill/)
+
+The entire brief, translated from the [original Chinese](docs/PHASE.md), was one sentence.
+
+> Use DeepForge to study GitHub’s vibe-motion/skills and Higgsfield Vibe Motion in depth, build a striking offline single-file interactive motion poster website with original rhythmic visuals, editable text, styling, playback and export, test and refine it, then distill the method into a reusable local skill.
+
+**One prompt, two outputs.** Codex built the editor and distilled an `offline-motion-poster` skill. It spotted text interference and dropped video frames, revised the design and checked the exports in the same turn. The preview shows the site's own controls in use.
+
+One prompt means one user message in the successful chat. An earlier connection interruption required a fresh start with the same sentence. The published HTML is the unedited final output of that turn. The assistant used tools and iterated internally. This is an independent implementation informed by public materials.
+
 ## What changes compared with a regular AI chat?
 
 Suppose you make one request.
@@ -143,7 +157,7 @@ Each row comes from two separate local Codex chats during development. The reque
 
 The initial tasks authorized installation. Follow-ups asked to reuse local methods. Independent review corrected a figure caption, an interval interpretation and narrow-screen layouts. The final description passed one fixed set of 15 routing checks. Earlier versions missed cases. Selection varies. Mobile checks used simulated viewports and the papers have not been peer reviewed.
 
-This repository distributes the core skill. The generated specialist skills, research data and personal chat logs are excluded. See the [routing examples](deepforge/evals/activation%20cases.md) and [quality checklist](deepforge/evals/quality%20cases.md) to design your own tests.
+The default installation contains the core skill. The generated specialist skills, research data and personal chat logs are excluded. See the [routing examples](deepforge/evals/activation%20cases.md) and [quality checklist](deepforge/evals/quality%20cases.md) to design your own tests.
 
 **The paper screening tool from the first project**
 

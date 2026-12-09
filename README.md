@@ -8,6 +8,22 @@
 
 第一次接触 Skill？可以把它理解成一份 AI 能自己找到并照着执行的工作手册，里面可以附带例子、检查清单和能运行的小工具。
 
+## DeepForge 一句话直出 · PHASE 相位工作室
+
+[**在线试玩**](https://yifanchen12.github.io/deepforge-skill/) · [下载离线网页版](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/PHASE.html) · [高清演示视频](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/PHASE.mp4) · [下载自动生成的 Skill](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/offline-motion-poster.zip) · [调研、复刻与验收记录](docs/PHASE.md)
+
+[![PHASE 实机演示，播放中修改海报文字、构图和配色](docs/phase.gif)](https://yifanchen12.github.io/deepforge-skill/)
+
+**生成这个网站，我只给了下面这一句话。**
+
+> 用 DeepForge 深入学习 GitHub 上的 vibe-motion/skills 和 Higgsfield Vibe Motion，给我做一个能离线打开的单文件互动动态海报设计网站，让人一打开就看到惊艳的原创视觉和有节奏的动效，能自由改字、调风格、播放和导出，实测打磨后把方法蒸馏成可复用的本地技能。
+
+**一句话，交付了两样东西。** 一个能改字、拖动构图、播放和导出的动态海报设计器，以及一个自动蒸馏出的专业技能 `offline-motion-poster`。试着切到「流动波场」，换掉标题，再拖动时间线，选一帧导出。
+
+过程中，Codex 自己发现波纹会干扰文字、实时录制会掉帧，于是调整构图，改用逐帧编码，再检查导出的视频。它把这些做法和失败检查一起写进新技能。
+
+这里的“一句话直出”指成功会话只收到这一条需求。首次连接中断后用原句重新开聊，没有追加设计指令。AI 在同一回合内自主调研、多次实测和修改。公开网页保留交付原件，动图通过实际操作页面录制。作品依据公开资料独立实现。
+
 ## 和普通 AI 对话相比，多做了什么？
 
 假设你只说一句话。
@@ -139,7 +155,7 @@
 
 研究任务明确授权安装，迁移任务要求沿用本机方法。独立复核还修正了论文图注、统计解释和窄屏布局。最终简介在一轮固定起步题中通过 15/15，早期版本有漏选。不能据此保证每次自动触发。手机测试使用模拟视口，论文未经同行评议。
 
-仓库只分发核心技能。表里的专业技能、实验数据和个人聊天记录均未打包。想自己复测，可以看[触发样例](deepforge/evals/activation%20cases.md)和[成果检查表](deepforge/evals/quality%20cases.md)。
+默认安装包只分发核心技能。表里的专业技能、实验数据和个人聊天记录均未打包。想自己复测，可以看[触发样例](deepforge/evals/activation%20cases.md)和[成果检查表](deepforge/evals/quality%20cases.md)。
 
 **第一次做出的文献初筛台**
 
