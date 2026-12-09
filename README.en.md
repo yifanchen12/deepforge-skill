@@ -12,7 +12,7 @@ New to skills? Think of a skill as a handbook your assistant can find and follow
 
 ## One prompt with DeepForge → PHASE, an interactive motion poster studio
 
-[**Try it live**](https://yifanchen12.github.io/deepforge-skill/) · [Download the offline HTML](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/PHASE.html) · [Watch in HD](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/PHASE.mp4) · [Get the updated poster skill](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.1.0/offline-motion-poster.zip) · [How it was made](docs/PHASE.md#english)
+[**Try it live**](https://yifanchen12.github.io/deepforge-skill/) · [Download the offline HTML](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/PHASE.html) · [Watch in HD](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/PHASE.mp4) · [Get the updated poster skill](https://github.com/yifanchen12/deepforge-skill/releases/latest/download/offline-motion-poster.zip) · [How it was made](docs/PHASE.md#english)
 
 [![PHASE in Chrome. Changing the title, composition and palette during playback.](docs/phase.gif)](https://yifanchen12.github.io/deepforge-skill/)
 

@@ -12,7 +12,7 @@
 
 ## DeepForge 一句话直出 · PHASE 相位工作室
 
-[**在线试玩**](https://yifanchen12.github.io/deepforge-skill/) · [下载离线网页版](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/PHASE.html) · [高清演示视频](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/PHASE.mp4) · [下载蒸馏技能的更新版](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.1.0/offline-motion-poster.zip) · [调研、复刻与验收记录](docs/PHASE.md)
+[**在线试玩**](https://yifanchen12.github.io/deepforge-skill/) · [下载离线网页版](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/PHASE.html) · [高清演示视频](https://github.com/yifanchen12/deepforge-skill/releases/download/v1.0.0/PHASE.mp4) · [下载蒸馏技能的更新版](https://github.com/yifanchen12/deepforge-skill/releases/latest/download/offline-motion-poster.zip) · [调研、复刻与验收记录](docs/PHASE.md)
 
 [![PHASE 实机演示，播放中修改海报文字、构图和配色](docs/phase.gif)](https://yifanchen12.github.io/deepforge-skill/)
 
