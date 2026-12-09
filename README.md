@@ -156,6 +156,24 @@
 
 ## 真实案例
 
+### 网页设计 · 山间一球
+
+> 给一家主打山野风味的精品冰淇淋店做个能选口味的品牌官网。
+
+[打开网站，换一球试试](https://yifanchen12.github.io/deepforge-skill/scoop/)。切换口味时，山色、食材插画和风味介绍一起变化，还可以收藏喜欢的口味。
+
+[![山间一球官网，野生蓝莓口味](docs/scoop.jpg)](https://yifanchen12.github.io/deepforge-skill/scoop/)
+
+### 网页设计 · RIFT 裂隙
+
+> 给一个地下电子音乐节做个让人想去现场、能排自己演出日程的活动网站。
+
+[打开演出时间表](https://yifanchen12.github.io/deepforge-skill/rift/)。选几场演出，试试撞场提醒，再把日程导出到日历。
+
+[![RIFT 现场海报与演出时间表](docs/rift.jpg)](https://yifanchen12.github.io/deepforge-skill/rift/)
+
+以上两个虚构品牌从一句需求开始，展示经过复核和调整的实际网页。
+
 ### 科研写作 · 从手写数字到葡萄酒分类
 
 第一次研究模型给出的置信度是否可靠，完成实验和论文，并把复核方法保存成 Skill。换一个聊天，AI 沿用这套方法研究特征缺失的影响，独立复算了 259,200 行预测。

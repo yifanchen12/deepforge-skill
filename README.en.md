@@ -158,6 +158,24 @@ Check whether the assistant opened the new skill and adapted the method to a dif
 
 ## Field examples
 
+### Web design · Wild Scoop
+
+> Build a website for a mountain-inspired ice cream shop where visitors can choose a flavor.
+
+[Try a different scoop](https://yifanchen12.github.io/deepforge-skill/scoop/). Each selection changes the landscape, ingredient illustration and tasting notes. Save your favorites locally.
+
+[![Wild Scoop showing wild blueberry](docs/scoop.jpg)](https://yifanchen12.github.io/deepforge-skill/scoop/)
+
+### Web design · RIFT
+
+> Build an underground electronic festival site that makes people want to attend and lets them plan their own schedule.
+
+[Explore the lineup](https://yifanchen12.github.io/deepforge-skill/rift/). Pick sets, check for clashes and export your schedule to a calendar.
+
+[![RIFT poster and interactive timetable](docs/rift.jpg)](https://yifanchen12.github.io/deepforge-skill/rift/)
+
+Both fictional brands started with a one-sentence brief. The screenshots show the reviewed and revised websites.
+
 ### Research writing · From handwritten digits to wine classification
 
 The first project studied how reliable a classifier’s confidence scores were. The assistant wrote up the experiment and saved its audit method as a skill. In a fresh chat it applied that method to missing features and independently recomputed 259,200 prediction rows.
